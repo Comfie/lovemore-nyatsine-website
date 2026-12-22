@@ -2,7 +2,8 @@
 
 import { FormEvent, useState } from "react";
 
-const kitFormId = process.env.NEXT_PUBLIC_KIT_FORM_ID;
+// "Monthly letter" form in Lovemore's Kit account. The id is public, not a secret.
+const kitFormId = process.env.NEXT_PUBLIC_KIT_FORM_ID ?? "10370866";
 
 export function NewsletterForm() {
   const [showNotice, setShowNotice] = useState(false);
