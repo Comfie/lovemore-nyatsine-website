@@ -37,10 +37,10 @@ export function NewsletterForm() {
         required
       />
       <button type="submit" className="button button-primary">
-        Send me the recording
+        Send me the article
       </button>
       <p className="newsletter-consent">
-        You will get the recording and a monthly letter from Lovemore Nyatsine.
+        You will get the article and a monthly letter from Lovemore Nyatsine.
         Your email is kept by Kit, an email service outside Zimbabwe, and used
         only for this. You can leave at any time, free of charge.{" "}
         <a href="/privacy">How your email is used</a>

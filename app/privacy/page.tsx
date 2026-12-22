@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <h1>How your email is used</h1>
         <p>
           When you join the monthly letter, I collect your email address. I use
-          it to send you the recording you asked for and one letter a month.
+          it to send you the article you asked for and one letter a month.
         </p>
         <h2>Who keeps it</h2>
         <p>
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         <h2>Your choices</h2>
         <p>
           Giving your email is your choice. Without it, I cannot send you the
-          recording or the letter. Every letter has a link to leave the list,
+          article or the letter. Every letter has a link to leave the list,
           free of charge. You can also ask me to show you, correct, or delete
           what I hold, or object to receiving letters.
         </p>
