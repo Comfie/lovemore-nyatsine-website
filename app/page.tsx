@@ -205,7 +205,7 @@ export default function Home() {
               Lovemore Nyatsine
             </a>
             <p className="brand-subtitle">
-              Author, coach, speaker, and executive leader
+              Strategy and transformation executive, author, and speaker
             </p>
           </div>
 
@@ -265,8 +265,9 @@ export default function Home() {
             <span className="eyebrow">Hello</span>
             <h2>I’m Lovemore.</h2>
             <p>
-              I am a strategy executive, speaker, coach, and ultramarathon
-              runner. I write about what holds when the plan doesn’t.
+              I am a strategy and transformation executive, author, speaker, and
+              ultramarathon runner. I write about what holds when the plan
+              doesn’t.
             </p>
             <p>
               By day I am Chief of Staff to a Group CEO in telecoms. I take
