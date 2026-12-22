@@ -2,38 +2,53 @@
 
 import { FormEvent, useState } from "react";
 
-const recipient = "lovemore@lovemorenyatsine.com";
+const kitFormId = process.env.NEXT_PUBLIC_KIT_FORM_ID;
 
 export function NewsletterForm() {
-  const [email, setEmail] = useState("");
+  const [showNotice, setShowNotice] = useState(false);
 
-  function submitNewsletter(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    if (kitFormId) return;
+
     event.preventDefault();
-
-    const subject = encodeURIComponent("Newsletter signup");
-    const body = encodeURIComponent(
-      `Please add this email to Lovemore Nyatsine's monthly letter:\n\n${email}`,
-    );
-
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    setShowNotice(true);
   }
 
   return (
-    <form className="newsletter-form" onSubmit={submitNewsletter}>
+    <form
+      className="newsletter-form"
+      action={
+        kitFormId
+          ? `https://app.kit.com/forms/${kitFormId}/subscriptions`
+          : undefined
+      }
+      method="post"
+      onSubmit={handleSubmit}
+    >
       <label className="sr-only" htmlFor="email-address">
         Email address
       </label>
       <input
         id="email-address"
+        name="email_address"
         type="email"
+        autoComplete="email"
         placeholder="your@email.com"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
         required
       />
       <button type="submit" className="button button-primary">
-        Join the letter
+        Send me the recording
       </button>
+      <p className="newsletter-consent">
+        You will get the recording and a monthly letter from Lovemore Nyatsine.
+        Your email is kept by Kit, an email service outside Zimbabwe, and used
+        only for this. You can leave at any time, free of charge.{" "}
+        <a href="/privacy">How your email is used</a>
+      </p>
+      <p role="status" className="newsletter-notice">
+        {showNotice &&
+          "This is a preview. The list is not connected yet, so nothing was sent or saved."}
+      </p>
     </form>
   );
 }
