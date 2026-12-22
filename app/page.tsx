@@ -78,7 +78,7 @@ const moreBooks = [
 
 const paths = [
   {
-    title: "Read a book",
+    title: "Read the book",
     text: "Practical lessons on building influence, leading in a crisis, and finishing what you start.",
     cta: "See the books",
     href: "#books",
@@ -101,6 +101,14 @@ const paths = [
     image: "/photos/path-coaching.jpg",
     alt: "Lovemore Nyatsine smiling in an office, arms folded",
   },
+  {
+    title: "Consult with me",
+    text: "Practical help for leadership teams turning strategy into clear steps.",
+    cta: "Discuss your challenge",
+    href: "#contact",
+    image: "/photos/life-conference.jpg",
+    alt: "Lovemore Nyatsine in a blue jacket at a conference, arms folded",
+  },
 ];
 
 const proof = [
@@ -122,12 +130,6 @@ const photos = [
     alt: "Lovemore Nyatsine hiking above a lake at sunrise",
     width: 1000,
     height: 1333,
-  },
-  {
-    src: "/photos/life-conference.jpg",
-    alt: "Lovemore Nyatsine at a conference, arms folded",
-    width: 1100,
-    height: 1304,
   },
   {
     src: "/photos/life-jump.jpg",
@@ -303,7 +305,7 @@ export default function Home() {
                     src={path.image}
                     alt={path.alt}
                     fill
-                    sizes="(max-width: 767px) 100vw, 33vw"
+                    sizes="(max-width: 767px) 50vw, 25vw"
                   />
                 </span>
                 <span className="path-body">
@@ -416,7 +418,7 @@ export default function Home() {
             <span className="eyebrow">Contact</span>
             <h2>Get in touch</h2>
             <p className="section-copy">
-              For speaking, media, advisory, and book enquiries.
+              For speaking, coaching, consulting, and book enquiries.
             </p>
           </div>
 
