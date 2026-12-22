@@ -42,8 +42,8 @@ export default function ListenPage() {
           >
             Buy the paperback
           </a>
-          <a href="/#services" className="text-link">
-            Work with me
+          <a href="/#contact" className="text-link">
+            Invite me to speak
           </a>
         </div>
       </div>
