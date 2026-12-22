@@ -2,42 +2,83 @@ import Image from "next/image";
 import { ContactEmail } from "./ContactEmail";
 import { NewsletterForm } from "./NewsletterForm";
 
-const books = [
-  {
-    title: "Hunt Like a Buffalo Hunter",
-    slug: "buffalo-hunter",
-    status: "Available now",
-    image: "/books/buffalo-hunter.jpeg",
-    alt: "Cover artwork for Hunt Like a Buffalo Hunter by Lovemore Nyatsine",
-    note: "Precision, patience, and power.",
-    description:
-      "A reflective leadership work on patience, discipline, resilience, and the long game of meaningful pursuit.",
-    cta: "Buy the book",
-    href: "#contact",
-  },
+const featuredBooks = [
   {
     title: "Dagga Boy",
     slug: "dagga-boy",
-    status: "Coming soon",
-    image: "/books/dagga-boy.jpeg",
-    alt: "Cover artwork for Dagga Boy by Lovemore Nyatsine",
     note: "Not loudly. Not quickly. But fully.",
     description:
-      "A deeper, more personal work on strength, solitude, survival, and the quiet weight a man learns to carry.",
-    cta: "Notify me on release",
-    href: "#email",
+      "Not the fastest in the herd. The one who finishes. A way of living for anyone tired of starting strong and fading.",
+    paperback: "https://www.amazon.com/dp/B0GYJLFNLV",
+    ebook: "https://books2read.com/u/7kMBW8",
+  },
+  {
+    title: "In the Eye of the Storm",
+    slug: "eye-of-the-storm",
+    note: "Leadership lessons from Cyclone Idai.",
+    description:
+      "When the plan is gone and people are still waiting for help, what does a leader do next? Lessons from the ground in 2019.",
+    paperback: "https://www.amazon.com/dp/B0H1ZQHM7B",
+    ebook: "https://books2read.com/u/8DklVB",
+  },
+  {
+    title: "Hunt Like a Buffalo Hunter",
+    slug: "hunt-like-a-buffalo-hunter",
+    note: "Precision, patience, and power.",
+    description:
+      "A reflective leadership work on patience, discipline, resilience, and the long game of meaningful pursuit.",
+    paperback: "https://www.amazon.com/dp/B0GYMVDH9L",
+  },
+];
+
+const moreBooks = [
+  {
+    title: "The Room Before the Room",
+    slug: "the-room-before-the-room",
+    line: "Building influence before you need it.",
+    href: "https://books2read.com/u/zpDynL",
   },
   {
     title: "Mantles & Titles",
     slug: "mantles-and-titles",
-    status: "In development",
-    image: "/books/mantles-and-titles.jpeg",
-    alt: "Cover artwork for Mantles and Titles by Lovemore Nyatsine",
-    note: "It is not what you are called. It is what you answer to.",
-    description:
-      "A meditation on calling, identity, responsibility, and the difference between what is conferred and what is formed in you.",
-    cta: "Notify me on release",
-    href: "#email",
+    line: "It is not what you are called. It is what you answer to.",
+    href: "https://books2read.com/u/dK5aX5",
+  },
+  {
+    title: "Between Two Oceans",
+    slug: "between-two-oceans",
+    line: "What an ultramarathon teaches about endurance.",
+    href: "https://books2read.com/u/jKr7ND",
+  },
+  {
+    title: "Rise Like an Eagle",
+    slug: "rise-like-an-eagle",
+    line: "Renewal, reinvention, and rising again.",
+    href: "https://books2read.com/u/neZPNe",
+  },
+  {
+    title: "Seeds of Greatness",
+    slug: "seeds-of-greatness",
+    line: "Awaken what was planted in you.",
+    href: "https://books2read.com/u/7kMBVj",
+  },
+  {
+    title: "Drawn Out",
+    slug: "drawn-out",
+    line: "Old stories, new eyes.",
+    href: "https://books2read.com/u/K90qx5",
+  },
+  {
+    title: "Becoming, Deliberately",
+    slug: "becoming-deliberately",
+    line: "Notes from a life still forming.",
+    href: "https://books2read.com/u/7kMPdR",
+  },
+  {
+    title: "MaHotDogs",
+    slug: "mahotdogs",
+    line: "A novel of love, silence, and a country in transit.",
+    href: "https://books2read.com/u/6Qyqk0",
   },
 ];
 
@@ -137,8 +178,10 @@ export default function Home() {
             </div>
 
             <div className="hero-note">
-              <span className="stat-value">3</span>
-              <span className="stat-label">Three books. One throughline.</span>
+              <span className="stat-value">
+                {featuredBooks.length + moreBooks.length}
+              </span>
+              <span className="stat-label">Eleven books. One throughline.</span>
             </div>
 
             <div className="hero-quote">
@@ -213,37 +256,76 @@ export default function Home() {
               <h2>The Books</h2>
             </div>
             <p className="section-copy">
-              Three works tracing one throughline — how a man is formed, what
-              he carries, and what he answers to.
+              Eleven books tracing one throughline — how a life is formed, what
+              it carries, and what it answers to.
             </p>
           </div>
 
           <div className="book-grid">
-            {books.map((book, index) => (
+            {featuredBooks.map((book, index) => (
               <article
-                key={book.title}
+                key={book.slug}
                 className={`book-card book-card-${book.slug} reveal reveal-step-${index + 1}`}
               >
                 <div className="book-card-media">
                   <Image
-                    src={book.image}
-                    alt={book.alt}
+                    src={`/books/${book.slug}.jpg`}
+                    alt={`Front cover of ${book.title} by Lovemore Nyatsine`}
                     fill
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   />
-                  <div className="book-status">{book.status}</div>
                 </div>
                 <div className="book-card-body">
                   <span className="book-card-note">{book.note}</span>
                   <h3>{book.title}</h3>
                   <p>{book.description}</p>
-                  <a href={book.href} className="text-link">
-                    {book.cta}
-                  </a>
+                  <div className="book-card-links">
+                    <a
+                      href={book.paperback}
+                      className="button button-primary"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Buy ${book.title} in paperback on Amazon`}
+                    >
+                      Buy the paperback
+                    </a>
+                    {book.ebook && (
+                      <a
+                        href={book.ebook}
+                        className="text-link"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Get ${book.title} as an e-book`}
+                      >
+                        Get the e-book
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
+
+          <h3 className="more-books-heading">More books</h3>
+          <ul className="more-books">
+            {moreBooks.map((book) => (
+              <li key={book.slug}>
+                <a href={book.href} target="_blank" rel="noreferrer">
+                  <span className="more-books-cover">
+                    <Image
+                      src={`/books/${book.slug}.jpg`}
+                      alt=""
+                      fill
+                      sizes="(max-width: 767px) 50vw, 25vw"
+                    />
+                  </span>
+                  <strong>{book.title}</strong>
+                  <span className="more-books-line">{book.line}</span>
+                  <span className="text-link">Get the e-book</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
