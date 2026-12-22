@@ -207,7 +207,7 @@ export default function Home() {
               Lovemore Nyatsine
             </a>
             <p className="brand-subtitle">
-              Strategy and transformation executive, author, and speaker
+              Strategy | Transformation | Leadership
             </p>
           </div>
 
@@ -236,7 +236,6 @@ export default function Home() {
         </div>
         <div className="container photo-hero-inner">
           <div className="photo-hero-copy reveal">
-            <p className="hero-tagline">Becoming, deliberately.</p>
             <h1>
               Turn strategy into results, without burning out the people who
               deliver them.
@@ -432,7 +431,7 @@ export default function Home() {
         <div className="container footer-inner">
           <div>
             <div className="brand-mark brand-mark-footer">Lovemore Nyatsine</div>
-            <p className="brand-subtitle">Becoming, deliberately.</p>
+            <p className="brand-subtitle">Strategy | Transformation | Leadership</p>
           </div>
           <Image
             src="/katalytic-logo.png"

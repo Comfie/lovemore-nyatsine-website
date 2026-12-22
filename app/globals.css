@@ -1544,12 +1544,3 @@ textarea {
     opacity: 1;
   }
 }
-
-.hero-tagline {
-  margin: 0 0 1rem;
-  color: #e3c67f;
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-  font-style: italic;
-  line-height: 1.2;
-}
