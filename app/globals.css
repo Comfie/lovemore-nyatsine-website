@@ -16,9 +16,8 @@
   --radius-xl: 32px;
   --radius-lg: 24px;
   --container: min(1160px, calc(100vw - 2rem));
-  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Baskerville",
-    "Times New Roman", serif;
-  --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --heading: var(--font-figtree), "Helvetica Neue", sans-serif;
+  --sans: var(--font-figtree), "Helvetica Neue", sans-serif;
 }
 
 * {
@@ -102,9 +101,9 @@ textarea {
 
 .brand-mark {
   display: inline-block;
-  font-family: var(--serif);
+  font-family: var(--heading);
   font-size: clamp(1.35rem, 2vw, 1.75rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.03em;
 }
 
@@ -151,10 +150,11 @@ textarea {
 .platform-banner h2,
 .newsletter-card h2 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(2.2rem, 9vw, 3.3rem);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .section-heading h2,
@@ -250,7 +250,8 @@ textarea {
 
 .hero-signature p {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   line-height: 1.55;
   color: var(--text);
@@ -348,7 +349,8 @@ textarea {
 .book-card h3,
 .pillar-card h3 {
   margin: 1rem 0 0;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(1.7rem, 2.6vw, 2.5rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -370,7 +372,8 @@ textarea {
 }
 
 .stat-value {
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: 4rem;
   line-height: 1;
   color: var(--accent);
@@ -393,7 +396,8 @@ textarea {
   color: inherit;
   margin: 0;
   max-width: 28ch;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(1.25rem, 2.1vw, 1.8rem);
   line-height: 1.28;
   letter-spacing: -0.03em;
@@ -499,7 +503,8 @@ textarea {
 .about-metrics strong,
 .contact-card strong,
 .writing-panel-header strong {
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: 1.2rem;
   line-height: 1.4;
 }
@@ -631,7 +636,8 @@ textarea {
 
 .more-books-heading {
   margin: 3.5rem 0 1.5rem;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(1.7rem, 2.6vw, 2.2rem);
   letter-spacing: -0.03em;
 }
@@ -680,7 +686,8 @@ textarea {
 }
 
 .more-books strong {
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: 1.2rem;
   line-height: 1.2;
 }
@@ -1045,7 +1052,8 @@ textarea {
 
 .photo-hero-copy h1 {
   margin: 0.9rem 0 0;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(2.2rem, 4.4vw, 3.9rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1153,7 +1161,8 @@ textarea {
 .path-body strong {
   line-height: 1.25;
   color: var(--text);
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: 1.6rem;
   letter-spacing: -0.02em;
 }
@@ -1174,7 +1183,8 @@ textarea {
 
 .proof-quote blockquote {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(1.9rem, 4vw, 3rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -1198,7 +1208,8 @@ textarea {
 .proof-list strong {
   display: block;
   color: var(--accent-strong);
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: 2.4rem;
   line-height: 1.1;
 }
@@ -1225,7 +1236,8 @@ textarea {
 
 .featured-book .featured-book-note {
   color: var(--text);
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: 1.35rem;
 }
 
