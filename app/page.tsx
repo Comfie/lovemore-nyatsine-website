@@ -398,12 +398,11 @@ export default function Home() {
       <section id="email" className="section">
         <div className="container newsletter-card reveal">
           <div>
-            <span className="eyebrow">Email list</span>
-            <h2>Stay close to the work.</h2>
+            <span className="eyebrow">A gift from me</span>
+            <h2>Five questions before your next big plan.</h2>
             <p>
-              A monthly letter with new essays, book updates, and reflections on
-              leadership and becoming. No noise. No filler. Unsubscribe any
-              time.
+              A free three-minute article on getting results without burning out
+              your people. Then one short letter from me each month.
             </p>
           </div>
 
