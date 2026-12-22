@@ -1447,14 +1447,16 @@ textarea {
 
 .simple-page-inner h1 {
   margin: 1rem 0 0;
-  font-family: var(--serif);
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: clamp(2rem, 6vw, 2.8rem);
   line-height: 1.1;
 }
 
 .simple-page-inner h2 {
-  margin: 0.8rem 0 0;
-  font-size: 1.2rem;
+  margin: 0.8rem 0 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 
 .simple-page-inner p {
@@ -1463,14 +1465,9 @@ textarea {
   line-height: 1.7;
 }
 
-.simple-page-inner .article-placeholder {
-  width: 100%;
-}
-
-.simple-page-inner .article-placeholder {
-  padding: 1.2rem;
-  border: 1px dashed var(--text-soft);
-  border-radius: 12px;
+.simple-page-inner .article-try {
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
 }
 
 @keyframes rise {
