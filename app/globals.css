@@ -1373,6 +1373,7 @@ textarea {
   .path-body > span:not(.text-link) {
     display: none;
   }
+}
 
 .newsletter-card .newsletter-consent,
 .newsletter-card .newsletter-notice {
