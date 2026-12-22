@@ -17,70 +17,60 @@ const moreBooks = [
   {
     title: "In the Eye of the Storm",
     slug: "eye-of-the-storm",
-    line: "Leadership lessons from Cyclone Idai.",
     href: "https://www.amazon.com/dp/B0H1ZQHM7B",
     cta: "Buy the paperback",
   },
   {
     title: "Hunt Like a Buffalo Hunter",
     slug: "hunt-like-a-buffalo-hunter",
-    line: "Precision, patience, and power.",
     href: "https://www.amazon.com/dp/B0GYMVDH9L",
     cta: "Buy the paperback",
   },
   {
     title: "The Room Before the Room",
     slug: "the-room-before-the-room",
-    line: "Building influence before you need it.",
     href: "https://books2read.com/u/zpDynL",
     cta: "Get the e-book",
   },
   {
     title: "Mantles & Titles",
     slug: "mantles-and-titles",
-    line: "It is not what you are called. It is what you answer to.",
     href: "https://books2read.com/u/dK5aX5",
     cta: "Get the e-book",
   },
   {
     title: "Between Two Oceans",
     slug: "between-two-oceans",
-    line: "What an ultramarathon teaches about endurance.",
     href: "https://books2read.com/u/jKr7ND",
     cta: "Get the e-book",
   },
   {
     title: "Rise Like an Eagle",
     slug: "rise-like-an-eagle",
-    line: "Renewal, reinvention, and rising again.",
     href: "https://books2read.com/u/neZPNe",
     cta: "Get the e-book",
   },
   {
     title: "Seeds of Greatness",
     slug: "seeds-of-greatness",
-    line: "Awaken what was planted in you.",
     href: "https://books2read.com/u/7kMBVj",
     cta: "Get the e-book",
   },
   {
     title: "Drawn Out",
     slug: "drawn-out",
-    line: "Old stories, new eyes.",
     href: "https://books2read.com/u/K90qx5",
     cta: "Get the e-book",
   },
   {
     title: "Becoming, Deliberately",
     slug: "becoming-deliberately",
-    line: "Notes from a life still forming.",
     href: "https://books2read.com/u/7kMPdR",
     cta: "Get the e-book",
   },
   {
     title: "MaHotDogs",
     slug: "mahotdogs",
-    line: "A novel of love, silence, and a country in transit.",
     href: "https://books2read.com/u/6Qyqk0",
     cta: "Get the e-book",
   },
@@ -179,6 +169,29 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+function BookGrid({ books }: { books: typeof moreBooks }) {
+  return (
+    <ul className="more-books">
+      {books.map((book) => (
+        <li key={book.slug}>
+          <a href={book.href} target="_blank" rel="noreferrer">
+            <span className="more-books-cover">
+              <Image
+                src={`/books/${book.slug}.jpg`}
+                alt=""
+                fill
+                sizes="(max-width: 767px) 50vw, 20vw"
+              />
+            </span>
+            <strong>{book.title}</strong>
+            <span className="text-link">{book.cta}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Home() {
   return (
     <main className="site-shell">
@@ -261,11 +274,8 @@ export default function Home() {
               steps the business can act on.
             </p>
             <p>
-              As CEO of Higherlife Foundation, I brought four separate
-              organisations onto one shared services platform. I am now a PhD
-              candidate at International Leadership University in Kenya,
-              researching AI and transformational leadership. And I have
-              learned as much about leadership on the road as in any boardroom.
+              I am also a PhD candidate, researching AI and transformational
+              leadership.
             </p>
             <a
               href="https://www.linkedin.com/in/lovemorenyatsine/"
@@ -365,26 +375,12 @@ export default function Home() {
             </div>
           </div>
 
-          <h3 className="more-books-heading">Ten more books</h3>
-          <ul className="more-books">
-            {moreBooks.map((book) => (
-              <li key={book.slug}>
-                <a href={book.href} target="_blank" rel="noreferrer">
-                  <span className="more-books-cover">
-                    <Image
-                      src={`/books/${book.slug}.jpg`}
-                      alt=""
-                      fill
-                      sizes="(max-width: 767px) 50vw, 20vw"
-                    />
-                  </span>
-                  <strong>{book.title}</strong>
-                  <span className="more-books-line">{book.line}</span>
-                  <span className="text-link">{book.cta}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h3 className="more-books-heading">More books</h3>
+          <BookGrid books={moreBooks.slice(0, 5)} />
+          <details className="all-books">
+            <summary>See {moreBooks.length - 5} more books</summary>
+            <BookGrid books={moreBooks.slice(5)} />
+          </details>
         </div>
       </section>
 
@@ -424,18 +420,6 @@ export default function Home() {
           </div>
 
           <div className="contact-card reveal reveal-delay">
-            <div>
-              <span>Speaking & media</span>
-              <strong>Selected conversations, interviews, and features.</strong>
-            </div>
-            <div>
-              <span>Books</span>
-              <strong>Launches, excerpts, and reader engagement.</strong>
-            </div>
-            <div>
-              <span>Advisory</span>
-              <strong>Strategic advisory through Katalytic</strong>
-            </div>
             <ContactEmail />
           </div>
         </div>

@@ -651,6 +651,21 @@ textarea {
   height: 100%;
 }
 
+.all-books {
+  margin-top: 2.5rem;
+}
+
+.all-books summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.all-books[open] summary {
+  margin-bottom: 1.75rem;
+}
+
 .more-books-cover {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -668,13 +683,6 @@ textarea {
   font-family: var(--serif);
   font-size: 1.2rem;
   line-height: 1.2;
-}
-
-.more-books-line {
-  margin-top: 0.4rem;
-  color: var(--text-soft);
-  font-size: 0.95rem;
-  line-height: 1.5;
 }
 
 .more-books .text-link {
@@ -797,7 +805,6 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  padding-top: 0.4rem;
 }
 
 .contact-email-copy {
@@ -1319,6 +1326,11 @@ textarea {
   .carousel-track img {
     height: 28rem;
   }
+}
+
+.contact-card > .contact-email {
+  border-top: 0;
+  padding-top: 0;
 }
 
 @keyframes rise {
