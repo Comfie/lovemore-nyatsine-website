@@ -4,13 +4,13 @@ import { NewsletterForm } from "./NewsletterForm";
 import { PhotoCarousel } from "./PhotoCarousel";
 
 const featuredBook = {
-  title: "Dagga Boy",
-  slug: "dagga-boy",
-  note: "Not loudly. Not quickly. But fully.",
+  title: "The Room Before the Room",
+  slug: "the-room-before-the-room",
+  note: "Building influence before you need it.",
   description:
-    "Not the fastest in the herd. The one who finishes. A way of living for anyone tired of starting strong and fading.",
-  paperback: "https://www.amazon.com/dp/B0GYJLFNLV",
-  ebook: "https://books2read.com/u/7kMBW8",
+    "Every decision about you passes through two rooms. You are invited to one of them. This short, practical book helps you prepare for the other.",
+  paperback: "https://www.amazon.com/dp/B0HMX3YXLW",
+  ebook: "https://books2read.com/u/zpDynL",
 };
 
 const moreBooks = [
@@ -25,12 +25,6 @@ const moreBooks = [
     slug: "hunt-like-a-buffalo-hunter",
     href: "https://www.amazon.com/dp/B0GYMVDH9L",
     cta: "Buy the paperback",
-  },
-  {
-    title: "The Room Before the Room",
-    slug: "the-room-before-the-room",
-    href: "https://books2read.com/u/zpDynL",
-    cta: "Get the e-book",
   },
   {
     title: "Mantles & Titles",
@@ -74,12 +68,18 @@ const moreBooks = [
     href: "https://books2read.com/u/6Qyqk0",
     cta: "Get the e-book",
   },
+  {
+    title: "Dagga Boy",
+    slug: "dagga-boy",
+    href: "https://www.amazon.com/dp/B0GYJLFNLV",
+    cta: "Buy the paperback",
+  },
 ];
 
 const paths = [
   {
     title: "Read a book",
-    text: "Stories and lessons on finishing, leading in a crisis, and becoming who you were made to be.",
+    text: "Practical lessons on building influence, leading in a crisis, and finishing what you start.",
     cta: "See the books",
     href: "#books",
     image: "/photos/path-books.jpg",
