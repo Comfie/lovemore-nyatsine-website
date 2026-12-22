@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const email = "lovemore@lovemorenyatsine.com";
+const email = "lovemorenyatsine@gmail.com";
 
 export function ContactEmail() {
   const [copied, setCopied] = useState(false);

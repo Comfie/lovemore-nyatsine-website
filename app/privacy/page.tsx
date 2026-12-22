@@ -32,8 +32,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           Write to{" "}
-          <a href="mailto:lovemore@lovemorenyatsine.com" className="text-link">
-            lovemore@lovemorenyatsine.com
+          <a href="mailto:lovemorenyatsine@gmail.com" className="text-link">
+            lovemorenyatsine@gmail.com
           </a>
           .
         </p>
