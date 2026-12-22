@@ -1440,21 +1440,11 @@ textarea {
   line-height: 1.7;
 }
 
-.listen-cover {
-  position: relative;
-  width: 200px;
-  aspect-ratio: 2 / 3;
-  margin-top: 1rem;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-.simple-page-inner audio,
-.simple-page-inner .listen-placeholder {
+.simple-page-inner .article-placeholder {
   width: 100%;
 }
 
-.simple-page-inner .listen-placeholder {
+.simple-page-inner .article-placeholder {
   padding: 1.2rem;
   border: 1px dashed var(--text-soft);
   border-radius: 12px;

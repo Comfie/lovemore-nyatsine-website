@@ -400,10 +400,10 @@ export default function Home() {
         <div className="container newsletter-card reveal">
           <div>
             <span className="eyebrow">A gift from me</span>
-            <h2>Hear the opening of The Room Before the Room.</h2>
+            <h2>Five questions before your next big plan.</h2>
             <p>
-              Seven minutes, read by me. Then one short letter a month: a true
-              story, a lesson, and a question for you.
+              A free three-minute article on getting results without burning out
+              your people. Then one short letter from me each month.
             </p>
           </div>
 
