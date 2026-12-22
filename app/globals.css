@@ -1018,8 +1018,19 @@ textarea {
 #about,
 #books,
 #photos,
+#email,
 #contact {
   scroll-margin-top: 5rem;
+}
+
+@media (max-width: 767px) {
+  #about,
+  #books,
+  #photos,
+  #email,
+  #contact {
+    scroll-margin-top: 6.5rem;
+  }
 }
 
 .photo-hero {
