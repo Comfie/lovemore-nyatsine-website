@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lovemore Nyatsine | Strategy executive, speaker, author",
+  metadataBase: new URL("https://lovemorenyatsine.com"),
+  title: "Lovemore Nyatsine | Strategy and transformation executive, author, speaker",
   description:
-    "Turn strategy into results, without burning out the people who deliver them. Books, speaking, and coaching by Lovemore Nyatsine.",
+    "Turn strategy into results, without burning out the people who deliver them. Books, speaking, coaching, and consulting by Lovemore Nyatsine.",
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Lovemore Nyatsine",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
