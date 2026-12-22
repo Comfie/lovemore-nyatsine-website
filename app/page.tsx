@@ -103,7 +103,7 @@ const paths = [
   },
   {
     title: "Solve a business problem",
-    text: "Hands-on help to grow your business and turn plans into results.",
+    text: "Through my practice, Katalytic, I help you grow your business and turn plans into results.",
     cta: "Work with me",
     href: "#contact",
     image: "/photos/life-conference.jpg",
@@ -236,7 +236,7 @@ export default function Home() {
         </div>
         <div className="container photo-hero-inner">
           <div className="photo-hero-copy reveal">
-            <span className="eyebrow">Becoming, deliberately.</span>
+            <p className="hero-tagline">Becoming, deliberately.</p>
             <h1>
               Turn strategy into results, without burning out the people who
               deliver them.
@@ -434,6 +434,13 @@ export default function Home() {
             <div className="brand-mark brand-mark-footer">Lovemore Nyatsine</div>
             <p className="brand-subtitle">Becoming, deliberately.</p>
           </div>
+          <Image
+            src="/katalytic-logo.png"
+            alt="Katalytic"
+            width={480}
+            height={347}
+            className="footer-logo"
+          />
           <div className="footer-social" aria-label="Social links">
             <span>Social</span>
             <div>
