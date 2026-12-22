@@ -982,7 +982,7 @@ textarea {
   }
 
   .topbar .brand-subtitle,
-  .nav a[href="#contact"]:not(.nav-cta) {
+  .nav a[href="#photos"] {
     display: none;
   }
 }

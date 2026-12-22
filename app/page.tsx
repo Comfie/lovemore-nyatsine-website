@@ -78,28 +78,28 @@ const moreBooks = [
 
 const paths = [
   {
-    title: "Read a book",
-    text: "Practical lessons on building influence, leading in a crisis, and finishing what you start.",
-    cta: "See the books",
-    href: "#books",
+    title: "Consulting",
+    text: "I help leadership teams cut through complex problems and turn strategy into clear steps, through my practice, Katalytic.",
+    cta: "Discuss a project",
+    href: "#contact",
     image: "/photos/path-books.jpg",
     alt: "Lovemore Nyatsine at a desk beside a painting of a buffalo",
   },
   {
-    title: "Book me to speak",
+    title: "Executive coaching",
+    text: "One to one coaching for leaders who want results without burning out their people.",
+    cta: "Start a conversation",
+    href: "#contact",
+    image: "/photos/path-coaching.jpg",
+    alt: "Lovemore Nyatsine smiling in an office, arms folded",
+  },
+  {
+    title: "Speaking",
     text: "Keynotes and workshops on leadership, strategy, transformation, and AI.",
     cta: "Invite me",
     href: "#contact",
     image: "/photos/path-speaking.jpg",
     alt: "Lovemore Nyatsine on stage, reading from a tablet",
-  },
-  {
-    title: "Coach with me",
-    text: "Executive coaching for leaders who want results without burning out their people.",
-    cta: "Start a conversation",
-    href: "#contact",
-    image: "/photos/path-coaching.jpg",
-    alt: "Lovemore Nyatsine smiling in an office, arms folded",
   },
 ];
 
@@ -163,10 +163,10 @@ const photos = [
 ];
 
 const navLinks = [
+  { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Books", href: "#books" },
   { label: "Photos", href: "#photos" },
-  { label: "Contact", href: "#contact" },
 ];
 
 function BookGrid({ books }: { books: typeof moreBooks }) {
@@ -205,7 +205,7 @@ export default function Home() {
               Lovemore Nyatsine
             </a>
             <p className="brand-subtitle">
-              Author, coach, speaker, and executive leader
+              Strategy and transformation executive. Consulting, coaching, speaking.
             </p>
           </div>
 
@@ -216,7 +216,7 @@ export default function Home() {
               </a>
             ))}
             <a href="#contact" className="nav-cta">
-              Book me to speak
+              Work with me
             </a>
           </nav>
         </div>
@@ -240,56 +240,18 @@ export default function Home() {
               deliver them.
             </h1>
             <div className="hero-actions">
-              <a href="#books" className="button button-gold">
-                Get the books
+              <a href="#services" className="button button-gold">
+                Work with me
               </a>
-              <a href="#contact" className="button button-outline">
-                Book me to speak
+              <a href="#books" className="button button-outline">
+                See the books
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="about" className="section hello">
-        <div className="container hello-grid">
-          <div className="hello-photo reveal">
-            <Image
-              src="/photos/hello.jpg"
-              alt="Lovemore Nyatsine seated on a sofa, smiling"
-              fill
-              sizes="(max-width: 767px) 100vw, 45vw"
-            />
-          </div>
-          <div className="hello-copy section-heading reveal reveal-delay">
-            <span className="eyebrow">Hello</span>
-            <h2>I’m Lovemore.</h2>
-            <p>
-              I am a strategy executive, speaker, coach, and ultramarathon
-              runner. I write about what holds when the plan doesn’t.
-            </p>
-            <p>
-              By day I am Chief of Staff to a Group CEO in telecoms. I take
-              complex problems, cut through them, and turn strategy into clear
-              steps the business can act on.
-            </p>
-            <p>
-              I am also a PhD candidate, researching AI and transformational
-              leadership.
-            </p>
-            <a
-              href="https://www.linkedin.com/in/lovemorenyatsine/"
-              className="text-link"
-              target="_blank"
-              rel="noreferrer"
-            >
-              See my full profile on LinkedIn
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-books">
+      <section id="services" className="section section-books">
         <div className="container">
           <div className="section-heading paths-heading reveal">
             <h2>How can I help you?</h2>
@@ -312,6 +274,44 @@ export default function Home() {
                 </span>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="section hello">
+        <div className="container hello-grid">
+          <div className="hello-photo reveal">
+            <Image
+              src="/photos/hello.jpg"
+              alt="Lovemore Nyatsine seated on a sofa, smiling"
+              fill
+              sizes="(max-width: 767px) 100vw, 45vw"
+            />
+          </div>
+          <div className="hello-copy section-heading reveal reveal-delay">
+            <span className="eyebrow">Hello</span>
+            <h2>I’m Lovemore.</h2>
+            <p>
+              I am a strategy and transformation executive who consults,
+              coaches, and speaks. I also write books and run ultramarathons.
+            </p>
+            <p>
+              By day I am Chief of Staff to a Group CEO in telecoms. I take
+              complex problems, cut through them, and turn strategy into clear
+              steps the business can act on.
+            </p>
+            <p>
+              I am also a PhD candidate, researching AI and transformational
+              leadership.
+            </p>
+            <a
+              href="https://www.linkedin.com/in/lovemorenyatsine/"
+              className="text-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              See my full profile on LinkedIn
+            </a>
           </div>
         </div>
       </section>
@@ -415,7 +415,7 @@ export default function Home() {
             <span className="eyebrow">Contact</span>
             <h2>Get in touch</h2>
             <p className="section-copy">
-              For speaking, media, advisory, and book enquiries.
+              For consulting, coaching, speaking, and media enquiries.
             </p>
           </div>
 
