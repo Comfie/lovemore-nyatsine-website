@@ -207,13 +207,13 @@ export default function Home() {
 
           <div className="about-card reveal reveal-delay">
             <p className="about-intro">
-              I am Chief of Staff to the Group CEO at Econet. I take complex
+              I am Chief of Staff to a Group CEO in telecoms. I take complex
               problems, cut through them, and turn strategy into clear steps the
               business can act on.
             </p>
             <p>
-              In March 2019 I was asked to lead Econet’s response on the ground
-              to Cyclone Idai. As CEO of Higherlife Foundation, I brought four
+              In March 2019 I was asked to lead my company’s response on the
+              ground to Cyclone Idai. As CEO of Higherlife Foundation, I brought four
               separate organisations onto one shared services platform. I also
               run ultra marathons, and I have learned as much about leadership
               on the road as in any boardroom.
