@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lovemore Nyatsine — Author, Coach, Strategist",
+  title: "Lovemore Nyatsine | Strategy executive, speaker, author",
   description:
-    "The home of Lovemore Nyatsine's books and writing on leadership, endurance, and becoming.",
+    "Turn strategy into results, without burning out the people who deliver them. Books, speaking, and coaching by Lovemore Nyatsine.",
 };
 
 export default function RootLayout({

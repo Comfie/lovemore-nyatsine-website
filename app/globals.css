@@ -202,7 +202,7 @@ textarea {
 }
 
 .hero-copy h1 {
-  max-width: 12ch;
+  max-width: 17ch;
 }
 
 .hero-actions {
@@ -468,6 +468,10 @@ textarea {
 .about-portrait img {
   object-fit: cover;
   object-position: 50% 18%;
+}
+
+.about-linkedin {
+  margin-top: 1.8rem;
 }
 
 .about-metrics {

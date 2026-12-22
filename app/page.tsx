@@ -91,10 +91,10 @@ const contentStreams = [
 ];
 
 const roles = [
-  "Author",
-  "Coach",
-  "Strategist",
-  "Speaker",
+  "Leadership",
+  "Strategy",
+  "Transformation",
+  "AI",
 ];
 
 const navLinks = [
@@ -136,26 +136,22 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy reveal">
             <span className="eyebrow">Becoming, deliberately.</span>
-            <h1>Books, leadership, and the long work of becoming.</h1>
+            <h1>
+              Turn strategy into results, without burning out the people who
+              deliver them.
+            </h1>
             <p className="hero-lead">
-              I write, coach, and lead at the intersection of discipline,
-              endurance, and quiet conviction. This is where the books live, the
-              ideas gather, and the work stays.
+              I’m Lovemore Nyatsine: strategy executive, speaker, coach, and
+              ultramarathon runner. I write about what holds when the plan
+              doesn’t.
             </p>
-
-            <div className="hero-signature">
-              <p>
-                Books that endure. Ideas that compound. Leadership that carries
-                weight.
-              </p>
-            </div>
 
             <div className="hero-actions">
               <a href="#books" className="button button-primary">
-                Explore the books
+                Get the books
               </a>
-              <a href="#writing" className="button button-secondary">
-                Read the writing
+              <a href="#contact" className="button button-secondary">
+                Book me to speak
               </a>
             </div>
 
@@ -169,11 +165,11 @@ export default function Home() {
           <div className="hero-panel reveal reveal-delay">
             <div className="hero-panel-frame">
               <h2>
-                Not a résumé. A body of work — shaped by discipline, strategy,
-                and earned perspective.
+                Lived experience, not theory.
               </h2>
               <p>
-                Less motivational noise. More weight, clarity, and conviction.
+                Over 20 years in telecoms, consulting, mining, and non-profits,
+                across six African countries.
               </p>
             </div>
 
@@ -185,11 +181,9 @@ export default function Home() {
             </div>
 
             <div className="hero-quote">
-              <span className="hero-quote-label">Signature thought</span>
+              <span className="hero-quote-label">Cyclone Idai, March 2019</span>
               <p>
-                “Social platforms create momentum. A home like this lets the
-                work stay — so ideas can gather meaning, and readers can return
-                to them.”
+                “No briefing. No plan. Just a question, and a decision.”
               </p>
             </div>
           </div>
@@ -213,37 +207,50 @@ export default function Home() {
 
           <div className="about-card reveal reveal-delay">
             <p className="about-intro">
-              Lovemore Nyatsine is an author, coach, and strategist writing on
-              leadership, endurance, and the long work of becoming. His
-              perspective is shaped by years of senior executive responsibility
-              — carrying real weight, making real decisions, and learning what
-              holds up under pressure.
+              I am Chief of Staff to the Group CEO at Econet. I take complex
+              problems, cut through them, and turn strategy into clear steps the
+              business can act on.
             </p>
             <p>
-              His writing is deliberately unhurried. Less performance, more
-              substance. Less commentary, more conviction. It speaks to leaders,
-              builders, and quiet strivers who are more interested in what
-              endures than in what trends.
+              In March 2019 I was asked to lead Econet’s response on the ground
+              to Cyclone Idai. As CEO of Higherlife Foundation, I brought four
+              separate organisations onto one shared services platform. I also
+              run ultra marathons, and I have learned as much about leadership
+              on the road as in any boardroom.
+            </p>
+            <p>
+              I am a PhD candidate at International Leadership University in
+              Kenya, researching AI and transformational leadership.
             </p>
             <div className="about-metrics">
               <div>
-                <span>Writing</span>
+                <span>Speaking</span>
                 <strong>
-                  Books, essays, and reflections on leadership and becoming.
+                  Keynotes and workshops on leadership, strategy,
+                  transformation, and AI.
                 </strong>
               </div>
               <div>
                 <span>Coaching</span>
                 <strong>
-                  Selective one-to-one work with leaders ready for deeper
-                  execution.
+                  Executive coaching. Leadership Coach of the Year 2024.
                 </strong>
               </div>
               <div>
-                <span>Advisory</span>
-                <strong>Strategic advisory through Katalytic.</strong>
+                <span>Wellness</span>
+                <strong>
+                  Wellness C-Suite Leader of the Year 2026 (Platinum).
+                </strong>
               </div>
             </div>
+            <a
+              href="https://www.linkedin.com/in/lovemorenyatsine/"
+              className="text-link about-linkedin"
+              target="_blank"
+              rel="noreferrer"
+            >
+              See my full profile on LinkedIn
+            </a>
           </div>
         </div>
       </section>
