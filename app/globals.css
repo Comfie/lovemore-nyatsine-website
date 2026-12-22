@@ -1333,6 +1333,16 @@ textarea {
   padding-top: 0;
 }
 
+@media (min-width: 900px) {
+  .more-books {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .all-books .more-books {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
 @keyframes rise {
   to {
     opacity: 1;

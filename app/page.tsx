@@ -376,10 +376,10 @@ export default function Home() {
           </div>
 
           <h3 className="more-books-heading">More books</h3>
-          <BookGrid books={moreBooks.slice(0, 5)} />
+          <BookGrid books={moreBooks.slice(0, 4)} />
           <details className="all-books">
-            <summary>See {moreBooks.length - 5} more books</summary>
-            <BookGrid books={moreBooks.slice(5)} />
+            <summary>See {moreBooks.length - 4} more books</summary>
+            <BookGrid books={moreBooks.slice(4)} />
           </details>
         </div>
       </section>
