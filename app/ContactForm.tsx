@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
-const recipient = "lovemorenyatsine@gmail.com";
+const recipient = "lovemore@katalyticconsulting.com";
 
 export function ContactForm() {
   const [name, setName] = useState("");
