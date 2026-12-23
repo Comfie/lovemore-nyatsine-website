@@ -23,6 +23,11 @@ export default function PrivacyPage() {
           letters. Kit keeps it outside Zimbabwe. By joining, you agree to
           that. I do not sell it or share it with anyone else.
         </p>
+        <h2>Visits to this website</h2>
+        <p>
+          This website uses Google Analytics to count visits and see which
+          pages people read. It does not tell me who you are.
+        </p>
         <h2>Your choices</h2>
         <p>
           Giving your email is your choice. Without it, I cannot send you the
