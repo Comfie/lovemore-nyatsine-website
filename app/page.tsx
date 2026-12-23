@@ -164,9 +164,22 @@ const photos = [
   },
 ];
 
+// To add a video: put the .mp4 and a cover image in public/videos/,
+// then add one entry here. The newest video goes first.
+const videos = [
+  {
+    slug: "dagga-boy",
+    title: "Dagga Boy",
+    text: "Most goals don't die at the finish. They die early, when your mind starts bargaining.",
+    bookHref: "https://www.amazon.com/dp/B0GYJLFNLV",
+    bookCta: "Get Dagga Boy on Amazon",
+  },
+];
+
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Books", href: "#books" },
+  { label: "Videos", href: "#videos" },
   { label: "Photos", href: "#photos" },
   { label: "Contact", href: "#contact" },
 ];
@@ -383,6 +396,42 @@ export default function Home() {
             <summary>See {moreBooks.length - 4} more books</summary>
             <BookGrid books={moreBooks.slice(4)} />
           </details>
+        </div>
+      </section>
+
+      <section id="videos" className="section section-videos">
+        <div className="container">
+          <div className="section-heading videos-heading reveal">
+            <span className="eyebrow">Videos</span>
+            <h2>Short films from my books</h2>
+          </div>
+          <ul className="video-grid">
+            {videos.map((video) => (
+              <li key={video.slug} className="video-card">
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={`/videos/${video.slug}-poster.jpg`}
+                  aria-label={`${video.title} video`}
+                >
+                  <source src={`/videos/${video.slug}.mp4`} type="video/mp4" />
+                </video>
+                <div className="video-card-body">
+                  <strong>{video.title}</strong>
+                  <span>{video.text}</span>
+                  <a
+                    href={video.bookHref}
+                    className="text-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {video.bookCta}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
