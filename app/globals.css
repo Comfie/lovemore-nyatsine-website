@@ -1644,3 +1644,74 @@ textarea {
     opacity: 1;
   }
 }
+
+.section-videos {
+  border-top: 1px solid rgba(198, 167, 94, 0.18);
+  padding-top: 4rem;
+}
+
+.videos-heading {
+  margin-bottom: 2rem;
+}
+
+.videos-heading .eyebrow {
+  margin-bottom: 0.8rem;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 340px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  object-fit: cover;
+}
+
+.video-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.video-card-body strong {
+  font-family: var(--heading);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.video-card-body span {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.video-card-body .text-link {
+  margin-top: 0.3rem;
+}
+
+@media (min-width: 768px) {
+  .video-grid {
+    grid-template-columns: repeat(3, minmax(0, 340px));
+  }
+}
