@@ -143,9 +143,9 @@ export const stories: Story[] = [
     description:
       "For years I read and listened to Bishop T.D. Jakes and hoped to meet him. Then one day I did. A reflection on faith, desire and the words we speak.",
     date: "2026-11-29",
-    alt: "Lovemore Nyatsine hiking above a lake at sunrise",
-    width: 1000,
-    height: 700,
+    alt: "Lovemore Nyatsine walking and talking with Bishop T.D. Jakes, with two men behind them",
+    width: 1320,
+    height: 980,
     topics: ["Faith", "Purpose", "Becoming, Deliberately"],
     linkedin:
       "https://www.linkedin.com/feed/update/urn:li:share:7532786127921967104",
