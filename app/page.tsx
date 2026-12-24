@@ -1,7 +1,11 @@
 import Image from "next/image";
 import { ContactEmail } from "./ContactEmail";
+import { JsonLd } from "./JsonLd";
 import { NewsletterForm } from "./NewsletterForm";
 import { PhotoCarousel } from "./PhotoCarousel";
+import { author } from "./site";
+import { stories } from "./stories/stories";
+import { StoryList } from "./stories/StoryList";
 
 const featuredBook = {
   title: "The Room Before the Room",
@@ -179,6 +183,7 @@ const videos = [
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Books", href: "#books" },
+  { label: "Stories", href: "#stories" },
   { label: "Videos", href: "#videos" },
   { label: "Photos", href: "#photos" },
   { label: "Contact", href: "#contact" },
@@ -210,6 +215,7 @@ function BookGrid({ books }: { books: typeof moreBooks }) {
 export default function Home() {
   return (
     <main className="site-shell">
+      <JsonLd data={{ "@context": "https://schema.org", ...author }} />
       <div className="site-glow site-glow-left" />
       <div className="site-glow site-glow-right" />
 
@@ -396,6 +402,21 @@ export default function Home() {
             <summary>See {moreBooks.length - 4} more books</summary>
             <BookGrid books={moreBooks.slice(4)} />
           </details>
+        </div>
+      </section>
+
+      <section id="stories" className="section section-stories">
+        <div className="container">
+          <div className="section-heading stories-heading reveal">
+            <span className="eyebrow">Stories</span>
+            <h2>Real stories, and what they taught me</h2>
+          </div>
+          <StoryList stories={stories.slice(0, 3)} featured />
+          {stories.length > 3 && (
+            <a href="/stories" className="text-link">
+              See all stories
+            </a>
+          )}
         </div>
       </section>
 
