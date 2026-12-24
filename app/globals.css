@@ -1875,7 +1875,7 @@ textarea {
   }
 
   .story-list-featured li:first-child {
-    grid-column: 1 / -1;
+    grid-column: span 2;
   }
 
   .story-list-featured li:first-child .story-card {
