@@ -3,6 +3,7 @@ import { ContactEmail } from "./ContactEmail";
 import { JsonLd } from "./JsonLd";
 import { NewsletterForm } from "./NewsletterForm";
 import { PhotoCarousel } from "./PhotoCarousel";
+import { SavingsBookTeaser } from "./savings-book/Teaser";
 import { author } from "./site";
 import { stories } from "./stories/stories";
 import { StoryList } from "./stories/StoryList";
@@ -336,6 +337,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SavingsBookTeaser />
 
       <section className="proof">
         <div className="container proof-inner">

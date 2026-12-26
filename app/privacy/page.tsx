@@ -23,6 +23,13 @@ export default function PrivacyPage() {
           letters. Kit keeps it outside Zimbabwe. By joining, you agree to
           that. I do not sell it or share it with anyone else.
         </p>
+        <h2 id="savings-book">The Reputation Savings Book</h2>
+        <p>
+          Your answers, your plan, and anything you type in the Reputation
+          Savings Book stay in your own browser. They are not sent to me or
+          kept by this website. If you email me your results, I use that email
+          to reply to you. To remove your answers, press “Start a new book”.
+        </p>
         <h2>Visits to this website</h2>
         <p>
           This website uses Google Analytics to count visits and see which
