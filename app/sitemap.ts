@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "./site";
 import { stories } from "./stories/stories";
+import { papers } from "./white-papers/papers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl },
     { url: `${siteUrl}/savings-book` },
+    { url: `${siteUrl}/white-papers`, lastModified: papers[0].date },
+    ...papers.map((paper) => ({
+      url: `${siteUrl}/white-papers/${paper.slug}`,
+      lastModified: paper.date,
+    })),
     { url: `${siteUrl}/stories`, lastModified: stories[0].date },
     ...stories.map((story) => ({
       url: `${siteUrl}/stories/${story.slug}`,
