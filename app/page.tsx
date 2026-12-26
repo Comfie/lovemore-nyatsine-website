@@ -7,6 +7,8 @@ import { SavingsBookTeaser } from "./savings-book/Teaser";
 import { author } from "./site";
 import { stories } from "./stories/stories";
 import { StoryList } from "./stories/StoryList";
+import { PaperList } from "./white-papers/PaperList";
+import { papers } from "./white-papers/papers";
 
 const featuredBook = {
   title: "The Room Before the Room",
@@ -183,6 +185,7 @@ const videos = [
 
 const navLinks = [
   { label: "About", href: "#about" },
+  { label: "White papers", href: "#white-papers" },
   { label: "Books", href: "#books" },
   { label: "Stories", href: "#stories" },
   { label: "Videos", href: "#videos" },
@@ -359,6 +362,19 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="white-papers" className="section section-papers">
+        <div className="container">
+          <div className="section-heading reveal">
+            <span className="eyebrow">White papers</span>
+            <h2>Hard questions, checked against the evidence</h2>
+          </div>
+          <PaperList papers={papers.slice(0, 1)} />
+          <a href="/white-papers" className="text-link">
+            See the White Papers page
+          </a>
         </div>
       </section>
 
