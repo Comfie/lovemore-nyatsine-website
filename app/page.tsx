@@ -291,9 +291,9 @@ export default function Home() {
               doesn’t.
             </p>
             <p>
-              By day I am Chief of Staff to a Group CEO in telecoms. I take
-              complex problems, cut through them, and turn strategy into clear
-              steps the business can act on.
+              By day I am Chief of Staff to the Group CEO of a technology
+              company. I take complex problems, cut through them, and turn
+              strategy into clear steps the business can act on.
             </p>
             <p>
               I am also a PhD candidate, researching AI and transformational
