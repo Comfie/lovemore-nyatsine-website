@@ -1107,7 +1107,10 @@ textarea {
   margin-bottom: 0.8rem;
 }
 
-.paths-heading,
+.paths-heading {
+  margin-bottom: 2rem;
+}
+
 .section.section-books {
   padding-top: 4rem;
 }
@@ -2495,6 +2498,10 @@ textarea {
 /* Books, tools and photos pages */
 .books-page {
   gap: 4.5rem;
+}
+
+.books-page > section {
+  width: 100%;
 }
 
 .books-page .series-teaser {
