@@ -2312,6 +2312,7 @@ textarea {
 
 .series-books {
   display: grid;
+  width: 100%;
 }
 
 .series-book {
