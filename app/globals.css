@@ -1319,8 +1319,9 @@ textarea {
     line-height: 1.25;
   }
 
-  .path-body > span:not(.text-link) {
-    display: none;
+  .path-body > span {
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
 }
 
