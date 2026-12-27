@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { coverSrc, seriesBooks } from "./mbegu-series/books";
 import { siteUrl } from "./site";
 import { stories } from "./stories/stories";
 import { papers } from "./white-papers/papers";
@@ -7,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl },
     { url: `${siteUrl}/savings-book` },
+    {
+      url: `${siteUrl}/mbegu-series`,
+      images: seriesBooks.map((book) => `${siteUrl}${coverSrc(book)}`),
+    },
     { url: `${siteUrl}/white-papers`, lastModified: papers[0].date },
     ...papers.map((paper) => ({
       url: `${siteUrl}/white-papers/${paper.slug}`,

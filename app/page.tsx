@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ContactEmail } from "./ContactEmail";
 import { JsonLd } from "./JsonLd";
+import { SeriesTeaser } from "./mbegu-series/SeriesTeaser";
 import { NewsletterForm } from "./NewsletterForm";
 import { PhotoCarousel } from "./PhotoCarousel";
 import { SavingsBookTeaser } from "./savings-book/Teaser";
@@ -414,6 +415,8 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <SeriesTeaser />
 
           <h3 className="more-books-heading">More books</h3>
           <BookGrid books={moreBooks.slice(0, 4)} />
