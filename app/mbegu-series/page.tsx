@@ -124,7 +124,7 @@ export default function MbeguSeriesPage() {
           <a href="/" className="brand-mark">
             Lovemore Nyatsine
           </a>
-          <a href="/#books" className="text-link">
+          <a href="/books" className="text-link">
             All my books
           </a>
         </div>
