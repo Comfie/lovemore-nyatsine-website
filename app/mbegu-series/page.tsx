@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/books/mbegu/series-share.png",
+        url: "/books/mbegu/series-share-2.png",
         width: 1200,
         height: 630,
         alt: "The five covers of The Mbegu Series",

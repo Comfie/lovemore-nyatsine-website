@@ -1,5 +1,7 @@
 export type SeriesBook = {
   slug: string;
+  /* A new cover gets a new file name, so that browsers drop the old one. */
+  cover: string;
   number: string;
   title: string;
   subtitle: string;
@@ -21,6 +23,7 @@ export const amazonSeries: string = "";
 export const seriesBooks: SeriesBook[] = [
   {
     slug: "built-for-brittle",
+    cover: "built-for-brittle.jpg",
     number: "One",
     title: "Built for Brittle",
     subtitle: "How Business Wins When the Ground Breaks",
@@ -35,6 +38,7 @@ export const seriesBooks: SeriesBook[] = [
   },
   {
     slug: "prepare-the-ground",
+    cover: "prepare-the-ground.jpg",
     number: "Two",
     title: "Prepare the Ground",
     subtitle: "How Businesses Turn AI Into Value and Growth",
@@ -49,6 +53,7 @@ export const seriesBooks: SeriesBook[] = [
   },
   {
     slug: "drum-beating",
+    cover: "drum-beating-2.jpg",
     number: "Three",
     title: "Drum Beating",
     subtitle: "How to Keep Change Going After the Launch",
@@ -62,6 +67,7 @@ export const seriesBooks: SeriesBook[] = [
   },
   {
     slug: "the-empty-seat",
+    cover: "the-empty-seat-2.jpg",
     number: "Four",
     title: "The Empty Seat",
     subtitle: "How to Lead So the Business Runs Well Without You",
@@ -74,6 +80,7 @@ export const seriesBooks: SeriesBook[] = [
   },
   {
     slug: "approved-not-done",
+    cover: "approved-not-done-2.jpg",
     number: "Five",
     title: "Approved, Not Done",
     subtitle:
@@ -88,4 +95,4 @@ export const seriesBooks: SeriesBook[] = [
   },
 ];
 
-export const coverSrc = (book: SeriesBook) => `/books/mbegu/${book.slug}.jpg`;
+export const coverSrc = (book: SeriesBook) => `/books/mbegu/${book.cover}`;
