@@ -1,99 +1,27 @@
 import Image from "next/image";
 import { ContactEmail } from "./ContactEmail";
 import { JsonLd } from "./JsonLd";
-import { SeriesTeaser } from "./mbegu-series/SeriesTeaser";
+import { seriesBooks } from "./mbegu-series/books";
+import { SeriesCovers } from "./mbegu-series/SeriesTeaser";
 import { NewsletterForm } from "./NewsletterForm";
-import { PhotoCarousel } from "./PhotoCarousel";
-import { SavingsBookTeaser } from "./savings-book/Teaser";
+import { OldLinks } from "./OldLinks";
 import { author } from "./site";
 import { stories } from "./stories/stories";
 import { StoryList } from "./stories/StoryList";
-import { PaperList } from "./white-papers/PaperList";
-import { papers } from "./white-papers/papers";
-
-const featuredBook = {
-  title: "The Room Before the Room",
-  slug: "the-room-before-the-room",
-  note: "Building influence before you need it.",
-  description:
-    "Every decision about you passes through two rooms. You are invited to one of them. This short, practical book helps you prepare for the other.",
-  paperback: "https://www.amazon.com/dp/B0HMX3YXLW",
-  ebook: "https://books2read.com/u/zpDynL",
-};
-
-const moreBooks = [
-  {
-    title: "In the Eye of the Storm",
-    slug: "eye-of-the-storm",
-    href: "https://www.amazon.com/dp/B0H1ZQHM7B",
-    cta: "Buy the paperback",
-  },
-  {
-    title: "Hunt Like a Buffalo Hunter",
-    slug: "hunt-like-a-buffalo-hunter",
-    href: "https://www.amazon.com/dp/B0GYMVDH9L",
-    cta: "Buy the paperback",
-  },
-  {
-    title: "Mantles & Titles",
-    slug: "mantles-and-titles",
-    href: "https://books2read.com/u/dK5aX5",
-    cta: "Get the e-book",
-  },
-  {
-    title: "Between Two Oceans",
-    slug: "between-two-oceans",
-    href: "https://books2read.com/u/jKr7ND",
-    cta: "Get the e-book",
-  },
-  {
-    title: "Rise Like an Eagle",
-    slug: "rise-like-an-eagle",
-    href: "https://books2read.com/u/neZPNe",
-    cta: "Get the e-book",
-  },
-  {
-    title: "Seeds of Greatness",
-    slug: "seeds-of-greatness",
-    href: "https://books2read.com/u/7kMBVj",
-    cta: "Get the e-book",
-  },
-  {
-    title: "Drawn Out",
-    slug: "drawn-out",
-    href: "https://books2read.com/u/K90qx5",
-    cta: "Get the e-book",
-  },
-  {
-    title: "Becoming, Deliberately",
-    slug: "becoming-deliberately",
-    href: "https://books2read.com/u/7kMPdR",
-    cta: "Get the e-book",
-  },
-  {
-    title: "MaHotDogs",
-    slug: "mahotdogs",
-    href: "https://books2read.com/u/6Qyqk0",
-    cta: "Get the e-book",
-  },
-  {
-    title: "Dagga Boy",
-    slug: "dagga-boy",
-    href: "https://www.amazon.com/dp/B0GYJLFNLV",
-    cta: "Buy the paperback",
-  },
-];
 
 const paths = [
   {
+    label: "Books and white papers",
     title: "Learn something practical",
     text: "Honest books on building influence, leading in a crisis, and finishing what you start.",
     cta: "Read the books",
     href: "#books",
+    more: { label: "See white papers", href: "/white-papers" },
     image: "/photos/path-books.jpg",
     alt: "Lovemore Nyatsine at a desk beside a painting of a buffalo",
   },
   {
+    label: "Speaking and keynotes",
     title: "Inspire my team",
     text: "Talks and workshops that leave people ready to act, on leadership, change, and AI.",
     cta: "Book me to speak",
@@ -102,6 +30,7 @@ const paths = [
     alt: "Lovemore Nyatsine on stage, reading from a tablet",
   },
   {
+    label: "Coaching",
     title: "Find my purpose",
     text: "One-to-one coaching to find meaning, choose your direction, and move forward.",
     cta: "Coach with me",
@@ -110,8 +39,9 @@ const paths = [
     alt: "Lovemore Nyatsine smiling in an office, arms folded",
   },
   {
+    label: "Consulting",
     title: "Solve a business problem",
-    text: "Through my practice, Katalytic, I help you grow your business and turn plans into results.",
+    text: "I turn strategy into a plan people can act on, lead change so it lasts, and grow leaders.",
     cta: "Work with me",
     href: "#contact",
     image: "/photos/life-conference.jpg",
@@ -126,100 +56,31 @@ const proof = [
   { value: "2024", label: "Leadership Coach of the Year" },
 ];
 
-const photos = [
-  {
-    src: "/photos/life-podium.jpg",
-    alt: "Lovemore Nyatsine speaking at a podium",
-    width: 1100,
-    height: 907,
-  },
-  {
-    src: "/photos/life-sunrise.jpg",
-    alt: "Lovemore Nyatsine hiking above a lake at sunrise",
-    width: 1000,
-    height: 1333,
-  },
-  {
-    src: "/photos/life-jump.jpg",
-    alt: "Lovemore Nyatsine jumping for joy during a road run",
-    width: 1300,
-    height: 867,
-    credit: "Serve Impact",
-  },
-  {
-    src: "/photos/life-tuxedo.jpg",
-    alt: "Lovemore Nyatsine on stage in a black tuxedo, holding a microphone",
-    width: 1000,
-    height: 1199,
-  },
-  {
-    src: "/photos/life-road.jpg",
-    alt: "Lovemore Nyatsine smiling on a morning run",
-    width: 1100,
-    height: 766,
-  },
-  {
-    src: "/photos/life-mountain.jpg",
-    alt: "Lovemore Nyatsine on a mountain in running gear",
-    width: 1000,
-    height: 1333,
-  },
-  {
-    src: "/photos/life-jacket.jpg",
-    alt: "Lovemore Nyatsine in a tan leather jacket",
-    width: 558,
-    height: 623,
-  },
-];
-
-// To add a video: put the .mp4 and a cover image in public/videos/,
-// then add one entry here. The newest video goes first.
-const videos = [
-  {
-    slug: "dagga-boy",
-    title: "Dagga Boy",
-    text: "Most goals don't die at the finish. They die early, when your mind starts bargaining.",
-    bookHref: "https://www.amazon.com/dp/B0GYJLFNLV",
-    bookCta: "Get Dagga Boy on Amazon",
-  },
-];
-
 const navLinks = [
   { label: "About", href: "#about" },
-  { label: "White papers", href: "#white-papers" },
-  { label: "Books", href: "#books" },
-  { label: "Stories", href: "#stories" },
-  { label: "Videos", href: "#videos" },
-  { label: "Photos", href: "#photos" },
-  { label: "Contact", href: "#contact" },
+  { label: "Books", href: "/books" },
+  { label: "White papers", href: "/white-papers" },
+  { label: "Stories", href: "/stories" },
+  { label: "Tools", href: "/tools" },
 ];
 
-function BookGrid({ books }: { books: typeof moreBooks }) {
-  return (
-    <ul className="more-books">
-      {books.map((book) => (
-        <li key={book.slug}>
-          <a href={book.href} target="_blank" rel="noreferrer">
-            <span className="more-books-cover">
-              <Image
-                src={`/books/${book.slug}.jpg`}
-                alt=""
-                fill
-                sizes="(max-width: 767px) 50vw, 20vw"
-              />
-            </span>
-            <strong>{book.title}</strong>
-            <span className="text-link">{book.cta}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
+// The way to everything that has a page of its own.
+const footerLinks = [
+  { label: "Books", href: "/books" },
+  { label: "The Mbegu Series", href: "/mbegu-series" },
+  { label: "White papers", href: "/white-papers" },
+  { label: "Stories", href: "/stories" },
+  { label: "Videos", href: "/videos" },
+  { label: "Photos", href: "/photos" },
+  { label: "Tools", href: "/tools" },
+];
+
+const firstBook = seriesBooks[0];
 
 export default function Home() {
   return (
-    <main className="site-shell">
+    <main className="site-shell home">
+      <OldLinks />
       <JsonLd data={{ "@context": "https://schema.org", ...author }} />
       <div className="site-glow site-glow-left" />
       <div className="site-glow site-glow-right" />
@@ -242,7 +103,7 @@ export default function Home() {
               </a>
             ))}
             <a href="#contact" className="nav-cta">
-              Book me to speak
+              Contact
             </a>
           </nav>
         </div>
@@ -303,58 +164,22 @@ export default function Home() {
               I am also a PhD candidate, researching AI and transformational
               leadership.
             </p>
-            <a
-              href="https://www.linkedin.com/in/lovemorenyatsine/"
-              className="text-link"
-              target="_blank"
-              rel="noreferrer"
-            >
-              See my full profile on LinkedIn
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-books">
-        <div className="container">
-          <div className="section-heading paths-heading reveal">
-            <h2>How can I help you?</h2>
-          </div>
-          <div className="paths">
-            {paths.map((path) => (
-              <a key={path.title} href={path.href} className="path-card">
-                <span className="path-photo">
-                  <Image
-                    src={path.image}
-                    alt={path.alt}
-                    fill
-                    sizes="(max-width: 767px) 50vw, 25vw"
-                  />
-                </span>
-                <span className="path-body">
-                  <strong>{path.title}</strong>
-                  <span>{path.text}</span>
-                  <span className="text-link">{path.cta}</span>
-                </span>
+            <div className="hello-links">
+              <a
+                href="https://www.linkedin.com/in/lovemorenyatsine/"
+                className="text-link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                See my full profile on LinkedIn
               </a>
-            ))}
+              <a href="/photos" className="text-link">
+                See photos
+              </a>
+            </div>
           </div>
         </div>
-      </section>
-
-      <SavingsBookTeaser />
-
-      <section className="proof">
-        <div className="container proof-inner">
-          <figure className="proof-quote">
-            <blockquote>
-              “No briefing. No plan. Just a question, and a decision.”
-            </blockquote>
-            <figcaption>
-              On being asked to lead my company’s response on the ground to
-              Cyclone Idai, March 2019
-            </figcaption>
-          </figure>
+        <div className="container">
           <ul className="proof-list">
             {proof.map((item) => (
               <li key={item.label}>
@@ -366,159 +191,121 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="white-papers" className="section section-papers">
+      <section className="section section-books">
         <div className="container">
-          <div className="section-heading reveal">
-            <span className="eyebrow">White papers</span>
-            <h2>Hard questions, checked against the evidence</h2>
+          <div className="section-heading paths-heading reveal">
+            <h2>How can I help you?</h2>
           </div>
-          <PaperList papers={papers.slice(0, 1)} />
-          <a href="/white-papers" className="text-link">
-            See the White Papers page
-          </a>
+          <div className="paths">
+            {paths.map((path) => (
+              <div key={path.title} className="path-card">
+                <span className="path-photo">
+                  <Image
+                    src={path.image}
+                    alt={path.alt}
+                    fill
+                    sizes="(max-width: 767px) 50vw, 25vw"
+                  />
+                  <span className="path-label">{path.label}</span>
+                </span>
+                <span className="path-body">
+                  <strong>{path.title}</strong>
+                  <span>{path.text}</span>
+                  <a href={path.href} className="text-link path-link">
+                    {path.cta}
+                  </a>
+                  {path.more && (
+                    <a href={path.more.href} className="text-link path-more">
+                      {path.more.label}
+                    </a>
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="books" className="section">
-        <div className="container">
-          <div className="featured-book reveal">
-            <div className="featured-book-cover">
-              <Image
-                src={`/books/${featuredBook.slug}.jpg`}
-                alt={`Front cover of ${featuredBook.title} by Lovemore Nyatsine`}
-                fill
-                sizes="(max-width: 767px) 70vw, 380px"
-              />
-            </div>
-            <div className="section-heading">
-              <span className="eyebrow">Featured book</span>
-              <h2>{featuredBook.title}</h2>
-              <p className="featured-book-note">{featuredBook.note}</p>
-              <p>{featuredBook.description}</p>
-              <div className="book-card-links">
-                <a
-                  href={featuredBook.paperback}
-                  className="button button-primary"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Buy the paperback
-                </a>
-                <a
-                  href={featuredBook.ebook}
-                  className="text-link"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Get the e-book
-                </a>
-              </div>
+        <div className="container series-feature">
+          <div className="section-heading">
+            <span className="eyebrow">Books for business</span>
+            <h2>The Mbegu Series</h2>
+            <p>
+              Five practical books on strategy, AI, change, leadership and
+              getting plans done. Each one answers one question.
+            </p>
+            <p>
+              Start with Book One, <strong>{firstBook.title}</strong>. It is on
+              Kindle now.
+            </p>
+            <div className="book-card-links">
+              <a
+                href={firstBook.kindle}
+                className="button button-primary"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get {firstBook.title}
+              </a>
+              <a href="/mbegu-series" className="text-link">
+                See the series
+              </a>
+              <a href="/books" className="text-link">
+                All my books
+              </a>
             </div>
           </div>
-
-          <SeriesTeaser />
-
-          <h3 className="more-books-heading">More books</h3>
-          <BookGrid books={moreBooks.slice(0, 4)} />
-          <details className="all-books">
-            <summary>See {moreBooks.length - 4} more books</summary>
-            <BookGrid books={moreBooks.slice(4)} />
-          </details>
+          <SeriesCovers />
         </div>
       </section>
 
-      <section id="stories" className="section section-stories">
+      <section id="stories" className="section section-books">
         <div className="container">
-          <div className="section-heading stories-heading reveal">
-            <span className="eyebrow">Stories</span>
+          <div className="section-heading stories-heading">
+            <span className="eyebrow">Latest story</span>
             <h2>Real stories, and what they taught me</h2>
           </div>
-          <StoryList stories={stories.slice(0, 3)} featured />
-          {stories.length > 3 && (
-            <a href="/stories" className="text-link">
-              See all stories
-            </a>
-          )}
-        </div>
-      </section>
-
-      <section id="videos" className="section section-videos">
-        <div className="container">
-          <div className="section-heading videos-heading reveal">
-            <span className="eyebrow">Videos</span>
-            <h2>Short films from my books</h2>
-          </div>
-          <ul className="video-grid">
-            {videos.map((video) => (
-              <li key={video.slug} className="video-card">
-                <video
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={`/videos/${video.slug}-poster.jpg`}
-                  aria-label={`${video.title} video`}
-                >
-                  <source src={`/videos/${video.slug}.mp4`} type="video/mp4" />
-                </video>
-                <div className="video-card-body">
-                  <strong>{video.title}</strong>
-                  <span>{video.text}</span>
-                  <a
-                    href={video.bookHref}
-                    className="text-link"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {video.bookCta}
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="photos" className="section section-books">
-        <div className="container">
-          <div className="section-heading photos-heading reveal">
-            <h2>On stage and on the road</h2>
-          </div>
-        </div>
-        <PhotoCarousel photos={photos} />
-      </section>
-
-      <section id="email" className="section">
-        <div className="container newsletter-card reveal">
-          <div>
-            <span className="eyebrow">A gift from me</span>
-            <h2>Five questions before your next big plan.</h2>
-            <p>
-              A free three-minute article on getting results without burning out
-              your people. Then one short letter from me each month.
-            </p>
-          </div>
-
-          <NewsletterForm />
+          <StoryList stories={stories.slice(0, 1)} featured />
+          <a href="/stories" className="text-link">
+            More stories
+          </a>
         </div>
       </section>
 
       <section id="contact" className="section section-contact">
         <div className="container contact-grid">
-          <div className="section-heading reveal">
+          <div className="section-heading">
             <span className="eyebrow">Contact</span>
             <h2>Get in touch</h2>
             <p className="section-copy">
               For speaking, coaching, consulting, and book enquiries.
             </p>
+            <ContactEmail />
           </div>
 
-          <div className="contact-card reveal reveal-delay">
-            <ContactEmail />
+          <div id="email" className="newsletter-card">
+            <div>
+              <span className="eyebrow">A gift from me</span>
+              <h3>Five questions before your next big plan.</h3>
+              <p>
+                A free three-minute article on getting results without burning
+                out your people. Then one short letter from me each month.
+              </p>
+            </div>
+            <NewsletterForm />
           </div>
         </div>
       </section>
 
       <footer className="footer">
+        <nav className="container footer-links" aria-label="More on this website">
+          {footerLinks.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
         <div className="container footer-inner">
           <div>
             <div className="brand-mark brand-mark-footer">Lovemore Nyatsine</div>

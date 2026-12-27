@@ -71,7 +71,7 @@ export default function ArticlePage() {
         </p>
         <p>Lovemore Nyatsine</p>
         <div className="book-card-links">
-          <a href="/#books" className="text-link">
+          <a href="/books" className="text-link">
             See the books
           </a>
           <a href="/#contact" className="text-link">

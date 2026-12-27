@@ -657,21 +657,6 @@ textarea {
   height: 100%;
 }
 
-.all-books {
-  margin-top: 2.5rem;
-}
-
-.all-books summary {
-  width: fit-content;
-  cursor: pointer;
-  color: var(--text);
-  font-weight: 600;
-}
-
-.all-books[open] summary {
-  margin-bottom: 1.75rem;
-}
-
 .more-books-cover {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -998,9 +983,6 @@ textarea {
     font-size: 0.85rem;
   }
 
-  .nav a[href="#contact"]:not(.nav-cta) {
-    display: none;
-  }
 }
 
 .nav-cta {
@@ -1017,7 +999,6 @@ textarea {
 
 #about,
 #books,
-#photos,
 #email,
 #contact {
   scroll-margin-top: 5rem;
@@ -1026,7 +1007,6 @@ textarea {
 @media (max-width: 767px) {
   #about,
   #books,
-  #photos,
   #email,
   #contact {
     scroll-margin-top: 6.5rem;
@@ -1128,10 +1108,6 @@ textarea {
 }
 
 .paths-heading,
-.photos-heading {
-  margin-bottom: 2rem;
-}
-
 .section.section-books {
   padding-top: 4rem;
 }
@@ -1256,60 +1232,6 @@ textarea {
   margin-top: 1.4rem;
 }
 
-.carousel-track {
-  display: flex;
-  gap: 1rem;
-  margin: 0;
-  padding: 0 calc((100vw - var(--container)) / 2) 0.5rem;
-  overflow-x: auto;
-  list-style: none;
-  scroll-padding-inline: calc((100vw - var(--container)) / 2);
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.carousel-track::-webkit-scrollbar {
-  display: none;
-}
-
-.carousel-track li {
-  flex: none;
-  scroll-snap-align: start;
-}
-
-.carousel-track img {
-  display: block;
-  width: auto;
-  max-width: 82vw;
-  height: 21rem;
-  border-radius: var(--radius-lg);
-  object-fit: cover;
-}
-
-.carousel-credit {
-  display: block;
-  margin-top: 0.5rem;
-  color: var(--text-soft);
-  font-size: 0.85rem;
-}
-
-.carousel-controls {
-  display: flex;
-  gap: 0.7rem;
-  width: var(--container);
-  margin: 1.2rem auto 0;
-}
-
-.carousel-controls button {
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface-strong);
-  color: var(--text);
-  cursor: pointer;
-}
-
 @media (min-width: 768px) {
   .hello-grid,
   .proof-inner {
@@ -1356,9 +1278,6 @@ textarea {
     width: 48%;
   }
 
-  .carousel-track img {
-    height: 28rem;
-  }
 }
 
 .contact-card > .contact-email {
@@ -1371,9 +1290,6 @@ textarea {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .all-books .more-books {
-    grid-template-columns: repeat(6, 1fr);
-  }
 }
 
 @media (min-width: 768px) {
@@ -1645,19 +1561,6 @@ textarea {
   }
 }
 
-.section-videos {
-  border-top: 1px solid rgba(198, 167, 94, 0.18);
-  padding-top: 4rem;
-}
-
-.videos-heading {
-  margin-bottom: 2rem;
-}
-
-.videos-heading .eyebrow {
-  margin-bottom: 0.8rem;
-}
-
 .video-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1716,21 +1619,14 @@ textarea {
   }
 }
 
-#stories,
-#videos {
+#stories {
   scroll-margin-top: 5rem;
 }
 
 @media (max-width: 767px) {
-  #stories,
-  #videos {
+  #stories {
     scroll-margin-top: 6.5rem;
   }
-}
-
-.section-stories {
-  border-top: 1px solid rgba(198, 167, 94, 0.18);
-  padding-top: 4rem;
 }
 
 .stories-heading {
@@ -1898,22 +1794,6 @@ textarea {
 }
 
 /* White papers */
-#white-papers {
-  scroll-margin-top: 5rem;
-}
-
-.section-papers {
-  padding-top: 4rem;
-}
-
-.section-papers .paper-list {
-  margin-top: 2rem;
-}
-
-.section-papers .eyebrow {
-  margin-bottom: 0.8rem;
-}
-
 .paper-list {
   display: grid;
   gap: 1.5rem;
@@ -2148,12 +2028,6 @@ textarea {
 .paper-cite span {
   color: var(--text-soft);
   font-size: 0.95rem;
-}
-
-@media (max-width: 767px) {
-  #white-papers {
-    scroll-margin-top: 6.5rem;
-  }
 }
 
 @media (min-width: 768px) {
@@ -2416,5 +2290,257 @@ textarea {
 
   .series-book > img {
     width: 100%;
+  }
+}
+
+/* Home page: six sections with room around them */
+.home .section {
+  padding: 4rem 0;
+}
+
+.home .section-heading .eyebrow,
+.home .newsletter-card .eyebrow {
+  margin-bottom: 0.8rem;
+}
+
+/* What each service is, on the foot of its photo */
+.path-card {
+  position: relative;
+}
+
+.path-label {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.5rem;
+  background: #14110e;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* The first link covers the whole card */
+.path-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.path-body .path-more {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+}
+
+.hello-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+}
+
+.home .proof-list {
+  margin-top: 3rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.home .proof-list strong {
+  color: var(--text);
+  font-size: 1.7rem;
+}
+
+.home .proof-list span {
+  color: var(--text-soft);
+}
+
+.series-feature {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.series-feature p {
+  max-width: 30rem;
+  margin: 1.1rem 0 0;
+  color: var(--text-soft);
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.series-feature p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.series-feature .book-card-links {
+  margin-top: 1.2rem;
+}
+
+/* Book One large, the other four beside it */
+.series-feature .series-teaser-covers {
+  grid-template-columns: 2.11fr 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.series-feature .series-teaser-covers li:first-child {
+  grid-row: span 2;
+}
+
+.home .contact-grid {
+  gap: 3rem;
+}
+
+.home .contact-email {
+  margin-top: 1.6rem;
+}
+
+.home .newsletter-card {
+  grid-template-columns: 1fr;
+}
+
+.newsletter-card h3 {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.newsletter-card h3 + p {
+  margin: 0.9rem 0 0;
+  line-height: 1.7;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  padding: 1.6rem 0 1rem;
+  border-bottom: 1px solid rgba(250, 249, 246, 0.16);
+  color: rgba(250, 249, 246, 0.85);
+}
+
+.footer-links a {
+  padding: 0.5rem 0;
+}
+
+.footer-links a:hover {
+  color: var(--accent-strong);
+}
+
+@media (max-width: 767px) {
+  .path-photo {
+    aspect-ratio: 1;
+  }
+
+  .path-label {
+    min-height: 2.8rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .topbar .nav {
+    gap: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .topbar-inner {
+    position: relative;
+  }
+
+  .topbar .nav-cta {
+    position: absolute;
+    top: 0.9rem;
+    right: 0;
+    padding: 0.6rem 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .home .section {
+    padding: 6.5rem 0;
+  }
+
+  .home .proof-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .series-feature {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+  }
+
+  .series-feature .series-teaser-covers {
+    gap: 1.2rem;
+  }
+
+  .home .contact-grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+/* Books, tools and photos pages */
+.books-page {
+  gap: 4.5rem;
+}
+
+.books-page .series-teaser {
+  margin-top: 0;
+}
+
+.books-page h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.books-page .more-books {
+  margin-top: 2rem;
+}
+
+.stories-page.tools-top {
+  padding-bottom: 0;
+}
+
+.photo-wall {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-wall li {
+  margin-bottom: 1.2rem;
+  break-inside: avoid;
+}
+
+.photo-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.photo-wall span {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .photo-wall {
+    columns: 3 14rem;
+    column-gap: 1.2rem;
   }
 }

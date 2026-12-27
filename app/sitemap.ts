@@ -12,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/mbegu-series`,
       images: seriesBooks.map((book) => `${siteUrl}${coverSrc(book)}`),
     },
+    { url: `${siteUrl}/books` },
+    { url: `${siteUrl}/tools` },
+    { url: `${siteUrl}/videos` },
+    { url: `${siteUrl}/photos` },
     { url: `${siteUrl}/white-papers`, lastModified: papers[0].date },
     ...papers.map((paper) => ({
       url: `${siteUrl}/white-papers/${paper.slug}`,

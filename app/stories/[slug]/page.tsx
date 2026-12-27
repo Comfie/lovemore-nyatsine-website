@@ -170,7 +170,7 @@ export default async function StoryPage({ params }: Props) {
           <a href="/stories" className="text-link">
             More stories
           </a>
-          <a href="/#books" className="text-link">
+          <a href="/books" className="text-link">
             See the books
           </a>
           <a href="/#contact" className="text-link">
