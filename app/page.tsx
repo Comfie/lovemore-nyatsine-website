@@ -236,8 +236,8 @@ export default function Home() {
               getting plans done. Each one answers one question.
             </p>
             <p>
-              Start with Book One, <strong>{firstBook.title}</strong>. It is on
-              Kindle now.
+              Start with Book One, <strong>{firstBook.title}</strong>. Books One
+              and Two are out now, on Kindle and in paperback.
             </p>
             <div className="book-card-links">
               <a

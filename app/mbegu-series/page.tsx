@@ -3,7 +3,13 @@ import Image from "next/image";
 import { ContactEmail } from "../ContactEmail";
 import { JsonLd } from "../JsonLd";
 import { author, siteUrl } from "../site";
-import { amazonSeries, coverSrc, seriesBooks, type SeriesBook } from "./books";
+import {
+  amazonSeries,
+  coverSrc,
+  seriesBooks,
+  type Edition,
+  type SeriesBook,
+} from "./books";
 
 const title = "The Mbegu Series: five business books by Lovemore Nyatsine";
 const description =
@@ -33,7 +39,9 @@ export const metadata: Metadata = {
 
 const page = `${siteUrl}/mbegu-series`;
 
-const editions = (book: SeriesBook) => [
+const editions = (
+  book: SeriesBook,
+): { name: Edition; format: string; href: string }[] => [
   { name: "Kindle", format: "EBook", href: book.kindle },
   { name: "Paperback", format: "Paperback", href: book.paperback },
 ];
@@ -89,7 +97,9 @@ const sameInEveryBook = [
 
 function BuyLinks({ book }: { book: SeriesBook }) {
   const live = editions(book).filter((edition) => edition.href);
-  const coming = editions(book).filter((edition) => !edition.href);
+  const waiting = editions(book).filter((edition) => !edition.href);
+  const out = waiting.filter(({ name }) => book.published.includes(name));
+  const coming = waiting.filter(({ name }) => !book.published.includes(name));
 
   return (
     <div className="series-buy">
@@ -105,6 +115,13 @@ function BuyLinks({ book }: { book: SeriesBook }) {
           {edition.name} on Amazon
         </a>
       ))}
+      {out.length > 0 && (
+        <span className="series-soon">
+          {out.length === 2
+            ? "Out now on Amazon, on Kindle and in paperback"
+            : `${out[0].name} also out on Amazon`}
+        </span>
+      )}
       {coming.length > 0 && (
         <span className="series-soon">
           {coming.length === 2 ? "Kindle and paperback" : coming[0].name} coming
