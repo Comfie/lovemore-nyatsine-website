@@ -1,3 +1,5 @@
+export type Edition = "Kindle" | "Paperback";
+
 export type SeriesBook = {
   slug: string;
   /* A new cover gets a new file name, so that browsers drop the old one. */
@@ -10,13 +12,16 @@ export type SeriesBook = {
   toolName: string;
   toolText: string;
   isbn?: string;
+  /* Editions that Amazon has published, with or without an address yet. */
+  published: Edition[];
   kindle: string;
   paperback: string;
 };
 
 // HOW TO SWITCH ON A BUTTON
 // Paste the book's Amazon page address into kindle or paperback on the day
-// that edition is on sale. While it is empty, the page says "coming soon".
+// that edition is on sale, and add the edition to published. While the address
+// is empty, the page says "coming soon", or "out on Amazon" once published.
 // The same goes for the whole series on Amazon: paste its address below.
 export const amazonSeries: string = "";
 
@@ -33,6 +38,7 @@ export const seriesBooks: SeriesBook[] = [
     toolText:
       "Score seven outside supports and one inside, and see where you are most exposed.",
     isbn: "9798157274337",
+    published: ["Kindle", "Paperback"],
     kindle: "https://www.amazon.com/dp/B0HXY5JWBW",
     paperback: "",
   },
@@ -48,6 +54,7 @@ export const seriesBooks: SeriesBook[] = [
     toolText:
       "Six conditions to meet, five stages from a saved hour to the accounts, and the three ways AI reaches profit.",
     isbn: "9798157319083",
+    published: ["Kindle", "Paperback"],
     kindle: "",
     paperback: "",
   },
@@ -62,6 +69,7 @@ export const seriesBooks: SeriesBook[] = [
     toolName: "The Change Drum",
     toolText:
       "See what is happening, solve what is stuck, speak so that people can answer, and keep the beat.",
+    published: [],
     kindle: "",
     paperback: "",
   },
@@ -75,6 +83,7 @@ export const seriesBooks: SeriesBook[] = [
     text: "The test of a leader is what the business does well when the leader is away. This book shows you what to hand over, in what order, and the one thing to keep.",
     toolName: "The Five Handovers",
     toolText: "The aim, the voice, the decision, the skill and the seat.",
+    published: [],
     kindle: "",
     paperback: "",
   },
@@ -90,6 +99,7 @@ export const seriesBooks: SeriesBook[] = [
     toolName: "The Six Waits",
     toolText:
       "A choice, a decision, people and money, an owner, an honest date, or a user.",
+    published: [],
     kindle: "",
     paperback: "",
   },
