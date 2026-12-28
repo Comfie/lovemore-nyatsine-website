@@ -40,7 +40,7 @@ export const seriesBooks: SeriesBook[] = [
     isbn: "9798157274337",
     published: ["Kindle", "Paperback"],
     kindle: "https://www.amazon.com/dp/B0HXY5JWBW",
-    paperback: "",
+    paperback: "https://www.amazon.com/dp/B0HY1QLZLX",
   },
   {
     slug: "prepare-the-ground",
@@ -55,8 +55,8 @@ export const seriesBooks: SeriesBook[] = [
       "Six conditions to meet, five stages from a saved hour to the accounts, and the three ways AI reaches profit.",
     isbn: "9798157319083",
     published: ["Kindle", "Paperback"],
-    kindle: "",
-    paperback: "",
+    kindle: "https://www.amazon.com/dp/B0HXYQ4WQG",
+    paperback: "https://www.amazon.com/dp/B0HY1DPSKK",
   },
   {
     slug: "drum-beating",
