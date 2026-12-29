@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { SavingsBookTeaser } from "../savings-book/Teaser";
+import { cardsHtml, savingsCard, toolCard } from "./kit/engine";
+import "./kit/tools.css";
+import { bookOf, tools } from "./tools";
 
 const title = "Free tools by Lovemore Nyatsine";
 const description =
-  "Free tools for leaders by Lovemore Nyatsine. Start with the reputation savings book: twelve short questions and a 90-day plan.";
+  "Short, free self-checks for leaders by Lovemore Nyatsine, from the books: the Load Map, the Ten-Minute Readiness Check and the Reputation Savings Book.";
 
 export const metadata: Metadata = {
   title,
@@ -26,11 +28,19 @@ export const metadata: Metadata = {
   },
 };
 
-// To add a tool: give it a page of its own, then add its section below.
+const cards = {
+  __html: cardsHtml([
+    ...tools.map((tool) =>
+      toolCard(tool, bookOf(tool).title, `/tools/${tool.slug}`),
+    ),
+    savingsCard("/savings-book"),
+  ]),
+};
+
 export default function ToolsPage() {
   return (
     <main className="site-shell">
-      <div className="container stories-page papers-page tools-top">
+      <div className="container stories-page papers-page">
         <div className="story-top">
           <a href="/" className="brand-mark">
             Lovemore Nyatsine
@@ -45,8 +55,8 @@ export default function ToolsPage() {
             Short, free tools that you can use on your own.
           </p>
         </div>
+        <div className="tools-list" dangerouslySetInnerHTML={cards} />
       </div>
-      <SavingsBookTeaser />
     </main>
   );
 }

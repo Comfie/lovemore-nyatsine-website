@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { coverSrc, seriesBooks } from "./mbegu-series/books";
 import { siteUrl } from "./site";
 import { stories } from "./stories/stories";
+import { tools } from "./tools/tools";
 import { papers } from "./white-papers/papers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${siteUrl}/books` },
     { url: `${siteUrl}/tools` },
+    ...tools.map((tool) => ({ url: `${siteUrl}/tools/${tool.slug}` })),
     { url: `${siteUrl}/videos` },
     { url: `${siteUrl}/photos` },
     { url: `${siteUrl}/white-papers`, lastModified: papers[0].date },
