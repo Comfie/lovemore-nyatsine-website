@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import Script from "next/script";
+import { Assistant } from "./assistant/Assistant";
 import "./globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
@@ -30,6 +31,8 @@ export default function RootLayout({
     <html lang="en" className={figtree.variable}>
       <body suppressHydrationWarning>
         {children}
+        {/* Off until ASSISTANT_ON is set to yes in Vercel and the site is deployed again. */}
+        {process.env.ASSISTANT_ON === "yes" && <Assistant />}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           strategy="afterInteractive"

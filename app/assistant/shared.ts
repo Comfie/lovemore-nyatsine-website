@@ -1,0 +1,40 @@
+// What the chat button, the chat window and the server all need to know.
+
+// THE NAME. Change it here and nowhere else.
+export const NAME = "Zano";
+
+export const EMAIL = "lovemore@katalyticconsulting.com";
+export const SITE = "https://lovemorenyatsine.com";
+
+// Wherever the name is introduced, it is as "Zano, Lovemore's AI assistant".
+export const LABEL = "Lovemore’s AI assistant";
+export const GREETING = `Hello. I'm ${NAME}, Lovemore's AI assistant, not Lovemore himself. I can help you find the right book or free tool, share an idea from his work, or point you to him for speaking, coaching or consulting. What brings you here?`;
+
+export const STARTERS = [
+  "Which book should I start with?",
+  "We bought AI tools and nothing has changed. What do I do?",
+  "Can Lovemore speak at our conference?",
+];
+
+// Limits. The server checks them too, so a changed page cannot get round them.
+export const MAX_LETTERS = 1000; // in one question
+export const MAX_QUESTIONS = 20; // in one chat
+
+export type Turn = { role: "user" | "assistant"; content: string };
+
+// The only addresses the assistant can turn into a link.
+export const LINKS: string[] = [
+  SITE, SITE + "/#contact", SITE + "/books", SITE + "/mbegu-series", SITE + "/white-papers",
+  SITE + "/white-papers/one-gap-is-enough", SITE + "/white-papers/give-the-hour-a-job",
+  SITE + "/savings-book", SITE + "/tools", SITE + "/stories", SITE + "/stories/count-what-you-have",
+  SITE + "/stories/the-call-about-cyclone-idai", SITE + "/stories/honde-valley-footbridge",
+  SITE + "/stories/framing-worlds", SITE + "/videos", SITE + "/photos", SITE + "/privacy",
+  "https://www.amazon.com/dp/B0HXY5JWBW", "https://www.amazon.com/dp/B0HY1QLZLX",
+  "https://www.amazon.com/dp/B0HXYQ4WQG", "https://www.amazon.com/dp/B0HY1DPSKK",
+  "https://www.amazon.com/dp/B0HMX3YXLW", "https://books2read.com/u/zpDynL",
+  "https://www.amazon.com/dp/B0H1ZQHM7B", "https://www.amazon.com/dp/B0GYMVDH9L",
+  "https://books2read.com/u/dK5aX5", "https://books2read.com/u/jKr7ND", "https://books2read.com/u/neZPNe",
+  "https://books2read.com/u/7kMBVj", "https://books2read.com/u/K90qx5", "https://books2read.com/u/7kMPdR",
+  "https://books2read.com/u/6Qyqk0", "https://www.amazon.com/dp/B0GYJLFNLV",
+  "https://www.linkedin.com/in/lovemorenyatsine/", "https://findahelpline.com", SITE + "/privacy#assistant", SITE + "/zano",
+];

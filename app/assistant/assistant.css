@@ -1,0 +1,159 @@
+/* The chat button and window. Colours: Katalytic navy and gold. */
+.ask {
+  --ask-navy: #0b1f3a;
+  --ask-gold: #d9a441;
+  --ask-page: #fbfbf9;
+  --ask-ink: #16202e;
+  --ask-soft: #55606e;
+  font-family: var(--sans);
+  color: var(--ask-ink);
+  line-height: 1.5;
+}
+.ask [hidden] { display: none !important; }
+.ask button { cursor: pointer; }
+.ask :focus-visible { outline: 3px solid var(--ask-gold); outline-offset: 2px; }
+.ask-open {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 7px 22px 7px 15px;
+  border: 2px solid var(--ask-gold);
+  border-radius: 999px;
+  background: var(--ask-navy);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+.ask-mark { flex: none; width: 36px; height: 38px; color: var(--ask-gold); }
+.ask-open b { font-weight: 600; }
+.ask-open span { display: block; color: var(--ask-gold); font-size: 0.85rem; font-weight: 400; }
+.ask-window {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: min(620px, calc(100vh - 40px));
+  height: min(620px, calc(100dvh - 40px));
+  overflow: hidden;
+  border: 1px solid #c9ced5;
+  border-radius: 14px;
+  background: var(--ask-page);
+  box-shadow: 0 24px 55px rgba(11, 31, 58, 0.28);
+}
+.ask-window header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--ask-navy);
+  color: #fff;
+}
+.ask-window h2 { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.25; }
+.ask-label { margin: 2px 0 0; color: var(--ask-gold); font-size: 0.92rem; }
+.ask-close {
+  margin-left: auto;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #5a6f8c;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  font-size: 0.92rem;
+}
+.ask-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+}
+.ask-log > div { flex: none; overflow-wrap: anywhere; }
+.ask-visitor {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 12px 12px 2px 12px;
+  background: var(--ask-navy);
+  color: #fff;
+  white-space: pre-wrap;
+}
+.ask-note { padding: 10px 14px; border-radius: 8px; background: #fbf1dc; color: #6b4200; }
+.ask-log p { margin: 0 0 8px; }
+.ask-log p:last-child { margin: 0; }
+.ask-log ul, .ask-log ol { margin: 0 0 8px; padding-left: 22px; }
+.ask-log a, .ask-small a, .ask-again { color: #0b4a8f; text-decoration: underline; text-underline-offset: 3px; }
+.ask-starters { display: grid; gap: 8px; padding: 0 18px 14px; }
+.ask-starters button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #b9c1cc;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ask-navy);
+  text-align: left;
+}
+.ask-starters button:hover { border-color: var(--ask-gold); }
+.ask-window form { padding: 12px 18px 10px; border-top: 1px solid #dddfe0; background: #fff; }
+.ask-row { display: flex; align-items: flex-end; gap: 8px; }
+.ask-row textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  max-height: 130px;
+  padding: 10px 12px;
+  border: 1px solid #8c96a3;
+  border-radius: 8px;
+  background: var(--ask-page);
+  color: inherit;
+  font-size: 16px;
+  resize: none;
+}
+.ask-send { min-width: 72px; min-height: 46px; border: 0; border-radius: 8px; background: var(--ask-navy); color: #fff; font-weight: 500; }
+.ask-send:disabled { opacity: 0.45; cursor: default; }
+.ask-small { margin: 8px 0 0; color: var(--ask-soft); font-size: 0.85rem; }
+.ask-again { min-height: 28px; padding: 0 0 0 6px; border: 0; background: none; font-size: inherit; }
+@media (max-width: 520px) {
+  .ask-window { inset: 0; width: auto; height: auto; border: 0; border-radius: 0; }
+}
+/* Zano's own page, often opened inside a phone app: the chat fills the screen. */
+.ask-place {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.ask-place .brand-mark { padding: 12px 18px; font-size: 1.15rem; }
+.ask-page { display: flex; flex: 1; min-height: 0; }
+.ask-page .ask-window {
+  position: static;
+  flex: 1;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ask-page form { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+@media (min-width: 800px) {
+  .ask-place { padding-bottom: 24px; }
+  .ask-page .ask-window { border: 1px solid #c9ced5; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ask-wait { animation: ask-wait 1.4s infinite; }
+  @keyframes ask-wait { 50% { opacity: 0.4; } }
+}

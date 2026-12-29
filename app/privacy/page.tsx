@@ -30,6 +30,25 @@ export default function PrivacyPage() {
           kept by this website. If you email me your results, I use that email
           to reply to you. To remove your answers, press “Start a new book”.
         </p>
+        {process.env.ASSISTANT_ON === "yes" && (
+          <>
+            <h2 id="assistant">Zano, my AI assistant</h2>
+            <p>
+              Zano is an AI, not a person, and not me. What
+              you type is sent to Anthropic, the AI company that writes the
+              answers, outside Zimbabwe. This website does not keep the chat.
+              It stays in your browser tab until you close it, or until you
+              press “Start again”.
+            </p>
+            <p>
+              Anthropic says that it generally deletes these chats within 30
+              days, and that it does not use them to train its AI by default.
+              It can keep a chat for longer if it breaks Anthropic’s rules or
+              if the law requires it. Please do not type private details. To
+              reach me, use the email address below.
+            </p>
+          </>
+        )}
         <h2>Visits to this website</h2>
         <p>
           This website uses Google Analytics to count visits and see which
