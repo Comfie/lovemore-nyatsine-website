@@ -31,7 +31,7 @@ export const readinessCheck: Tool = {
   full: "Chapter three gives the full version, with scores and a filled page.",
   limits: [
     "Six good answers say that the business is ready to test. They are not a technical, legal or regulatory approval, and chapter three says who gives those.",
-    "It is a working tool. Nobody has yet tested it across many companies, and it does not predict results.",
+    "It is a working tool, and it does not predict results.",
   ],
   team: ["Run the ten-minute check with its owner and two people who use it every day.", "Score each use, and never the company as a whole."],
   blank: () => ({ use: "", a: conditions.map(() => null) }),

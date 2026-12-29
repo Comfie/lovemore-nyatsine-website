@@ -70,7 +70,7 @@ export const loadMap: Tool = {
   full: "The full version, with a worked example and a two-hour workshop plan, is in chapter three.",
   limits: [
     "The score ranks. It helps leaders to decide where to start. It does not measure, so an 18 is not twice as bad as a 9, and it does not predict that a business will fail.",
-    "I developed the Load Map for the book. It has not yet been tested on live companies.",
+    "I developed the Load Map for the book.",
   ],
   team: [
     "Four people, one hour.",
