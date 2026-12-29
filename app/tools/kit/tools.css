@@ -1,0 +1,188 @@
+/* The book tools. Everything sits under .tk or .tool-cards,
+   so nothing here changes the rest of the website. */
+.tk {
+  --navy: #0b1f3a;
+  --gold: #d9a441;
+  --clay: #a63d20;
+  --ink: #0f172a;
+  --soft: #51606f;
+  --rule: #d9d6ce;
+  --sheet: #f5f2ec;
+  color: var(--ink);
+  line-height: 1.55;
+  scroll-margin-top: 5rem;
+}
+.tk *,
+.tool-cards * { box-sizing: border-box; min-width: 0; }
+.tk [hidden] { display: none !important; }
+.tk :is(h1, h2, h3, p, ul, ol, pre, fieldset, legend) { margin: 0; padding: 0; border: 0; }
+.tk :is(ul, ol) { list-style: none; }
+.tk h1 { font-weight: 400; font-size: clamp(32px, 4.8vw, 50px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; outline: none; }
+.tk h2 { font-weight: 400; font-size: clamp(24px, 3vw, 32px); line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
+.tk h3 { font-weight: 600; font-size: 18px; line-height: 1.3; }
+.tk :is(button, input, select) { font: inherit; color: inherit; }
+.tk button { cursor: pointer; }
+.tk :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.tk .band { padding: clamp(28px, 4.5vw, 60px) max(16px, calc(50vw - 580px)); }
+.tk .in { max-width: 1160px; margin: 0 auto; }
+.tk .two { display: grid; gap: clamp(28px, 4vw, 64px); }
+.tk .paper { background: var(--sheet); }
+.tk .from { color: #7a5a12; font-weight: 600; margin-bottom: 10px; }
+.tk .lead { margin-top: 16px; font-size: 17px; color: var(--soft); max-width: 36em; }
+.tk .lead.strong { color: var(--ink); font-size: 19px; }
+.tk .soft { color: var(--soft); }
+.tk .small { font-size: 14px; color: var(--soft); margin-top: 16px; max-width: 40em; }
+.tk .small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.tk .time { color: var(--soft); }
+.tk .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; }
+.tk .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--navy); color: #fff; border: 1px solid var(--gold); font-weight: 600; text-decoration: none; }
+.tk .btn:hover { background: #1c3352; }
+.tk .btn.g { background: #fff; color: var(--ink); border-color: #a3a9b3; }
+.tk .btn.g:hover { border-color: var(--navy); }
+.tk .btn:disabled { background: #e6e8ec; border-color: #e6e8ec; color: #51606f; cursor: default; }
+.tk .link { background: none; border: 0; padding: 10px 0; min-height: 44px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Questions */
+.tk .prog { display: flex; gap: 4px; margin-bottom: 18px; }
+.tk .prog i { flex: 1; height: 6px; border-radius: 3px; background: #dfe2e7; }
+.tk .prog i.d { background: var(--gold); }
+.tk .sign { margin-top: 8px; color: var(--soft); }
+.tk .sign b, .tk .help b { font-weight: 600; }
+.tk .hint { margin-top: 18px; color: var(--soft); }
+.tk .q { margin-top: 26px; width: 100%; }
+.tk .q legend { font-size: 18px; line-height: 1.4; }
+.tk .q legend b { font-weight: 600; }
+.tk .help { color: var(--soft); margin-top: 4px; }
+.tk .q > div { display: grid; gap: 8px; margin-top: 10px; width: 100%; }
+.tk .q label { display: block; position: relative; cursor: pointer; }
+.tk .q input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tk .o { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 9px 14px; background: #fff; border: 1.5px solid var(--rule); border-radius: 12px; line-height: 1.35; }
+.tk .o b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #eceef1; font-weight: 600; }
+.tk .o small { display: block; font-size: 15px; color: var(--soft); }
+.tk .q label:hover .o { border-color: var(--navy); }
+.tk .q input:checked + .o { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tk .q input:checked + .o b { background: var(--gold); color: var(--navy); }
+.tk .q input:checked + .o small { color: #d5dbe5; }
+.tk .q input:focus-visible + .o { outline: 3px solid var(--gold); outline-offset: 2px; }
+.tk .q.yes { padding-top: 20px; border-top: 1px solid var(--rule); }
+.tk .q.yes legend { float: left; width: 100%; }
+.tk .q.yes legend + * { clear: both; }
+.tk .q.yes > div { grid-template-columns: 1fr 1fr; max-width: 320px; }
+.tk .q.yes .o { justify-content: center; font-weight: 600; }
+.tk .fld { display: block; margin-top: 18px; }
+.tk .fld > span { font-weight: 600; }
+.tk .fld small { display: block; font-size: 15px; color: var(--soft); }
+.tk .fld input { width: 100%; min-height: 48px; margin-top: 6px; padding: 0 14px; border: 1.5px solid #a3a9b3; border-radius: 12px; background: #fff; font-size: 16px; }
+.tk .list .fld { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.tk .list .fld b { width: 1.4em; text-align: right; color: var(--soft); font-weight: 600; }
+.tk .list .fld input { margin: 0; }
+.tk .tot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.tk .tot b { display: block; font-weight: 600; }
+.tk .tot select { min-height: 48px; padding: 0 12px; border: 1.5px solid #a3a9b3; border-radius: 12px; background: #fff; font-size: 16px; }
+.tk .foot { justify-content: space-between; }
+.tk .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Pictures. Navy is sound, gold needs work, clay comes first. */
+.tk .pic { background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: clamp(14px, 2.4vw, 24px); }
+.tk .pic svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.tk .pic .num { font-size: 16px; font-weight: 700; }
+.tk .pic .key { font-size: 12.5px; }
+.tk .pic .slab { font-size: 17px; font-weight: 600; }
+.tk .pic .on rect { stroke: var(--gold); stroke-width: 3; stroke-dasharray: none; }
+.tk .pic .on .key { font-weight: 700; }
+.tk .cap { margin-top: 10px !important; font-size: 15px; color: var(--soft); }
+.tk .names { margin-top: 12px; display: grid; gap: 0; }
+.tk .names li { display: grid; grid-template-columns: 1.2em minmax(0, 1fr) auto; gap: 8px; padding: 5px 0; border-top: 1px solid #ebe9e3; font-size: 15px; line-height: 1.35; }
+.tk .names b { font-weight: 600; color: var(--soft); }
+.tk .names em { font-style: normal; font-weight: 600; }
+.tk .names .on { font-weight: 600; }
+.tk .pic-t { font-weight: 600; font-size: 17px; padding-bottom: 8px !important; border-bottom: 2px solid var(--navy) !important; }
+.tk .pic-rows li { display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 1.6em; gap: 10px; align-items: center; min-height: 44px; padding: 7px 0; border-bottom: 1px solid #ebe9e3; font-size: 15px; line-height: 1.25; }
+.tk .pic-rows b { font-weight: 500; }
+.tk .pic-rows em { font-style: normal; font-weight: 700; font-size: 17px; text-align: right; }
+.tk .marks { display: flex; gap: 4px; }
+.tk .marks:has(.chip) { flex-wrap: wrap; }
+.tk .marks i:not(.chip) { flex: 0 1 17px; aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed #b4bac4; }
+.tk .marks i.e { border-style: solid; }
+.tk .marks i.f { border: 0; background: var(--navy); }
+.tk .mid .marks i.f { background: var(--gold); }
+.tk .bad .marks i.f { background: var(--clay); }
+.tk .bad .marks i.e { border-color: var(--clay); }
+.tk .marks .chip { font-style: normal; font-size: 13px; line-height: 1.25; padding: 4px 9px; border-radius: 6px; background: var(--navy); color: #fff; max-width: 100%; overflow-wrap: anywhere; }
+.tk .mid .chip { background: var(--gold); color: var(--navy); }
+.tk .bad .chip { background: var(--clay); }
+.tk .stamps li { grid-template-columns: 8.6em minmax(0, 1fr); }
+.tk .stamps .marks i.f { background: radial-gradient(circle, #54398c 0 34%, transparent 38%); border: 2px solid #54398c; }
+.tk .ground .load { width: 74%; margin: 0 auto !important; padding: 14px 16px !important; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.3; border: 2px solid var(--navy) !important; border-bottom-width: 6px !important; border-radius: 10px 10px 0 0; overflow-wrap: anywhere; }
+.tk .ground ol { display: grid; gap: 4px; }
+.tk .ground li { display: flex; justify-content: space-between; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 4px; font-size: 16px; }
+.tk .ground li b { font-weight: 600; }
+.tk .ground li em { font-style: normal; }
+.tk .ground .good { background: var(--navy); color: #fff; }
+.tk .ground .bad { border: 2px dashed var(--clay); color: var(--clay); margin-inline: 14%; }
+.tk .ground .none { border: 1.5px dashed #b4bac4; color: var(--soft); }
+
+/* Results */
+.tk .note { margin-top: 14px; padding-left: 14px !important; border-left: 3px solid var(--gold) !important; max-width: 38em; }
+.tk .dark { background: var(--navy); color: #fff; }
+.tk .dark p { margin-top: 14px; font-size: 17px; color: #dde3ec; }
+.tk .dark .chapter { color: #f0c878; }
+.tk .steps { counter-reset: s; margin-top: 6px; }
+.tk .steps li { counter-increment: s; position: relative; padding: 14px 0 14px 44px; border-bottom: 1px solid rgba(255, 255, 255, .22); color: #dde3ec; }
+.tk .steps li::before { content: counter(s); position: absolute; left: 0; top: 13px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy); font-weight: 700; }
+.tk .steps b { color: #fff; font-weight: 600; }
+.tk .acc { margin-top: 14px; border-top: 2px solid var(--navy); }
+.tk .acc li { padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.tk .acc div { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.tk .acc b { font-weight: 600; font-size: 17px; }
+.tk .acc em { flex: none; font-style: normal; font-weight: 600; font-size: 15px; padding: 3px 11px; border-radius: 99px; background: #eceef1; }
+.tk .acc em.good { background: var(--navy); color: #fff; }
+.tk .acc em.mid { background: var(--gold); color: var(--navy); }
+.tk .acc em.bad { background: var(--clay); color: #fff; }
+.tk .acc p { margin-top: 3px; color: var(--soft); }
+.tk .side p { margin-top: 12px; color: var(--soft); }
+.tk .side h2:not(:first-child) { margin-top: 36px; }
+.tk .book { display: grid; grid-template-columns: clamp(110px, 16vw, 180px) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px); align-items: start; }
+.tk .book img { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 16px 32px rgba(15, 23, 42, .18); }
+.tk .book p { margin-top: 12px; color: var(--soft); }
+.tk .msg { background: #fff; border-radius: 18px; padding: 22px; }
+.tk .msg pre { margin-top: 12px; font: inherit; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--soft); }
+.tk .end { padding-block: 18px 40px; }
+.tk .end .in { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+
+/* The Tools page */
+.tool-cards { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; width: 100%; }
+.tool-cards a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.tool-cards .shot { height: 250px; overflow: hidden; border-radius: 18px; background: #f5f2ec; padding: 20px 20px 0; display: flex; align-items: flex-start; justify-content: center; }
+.tool-cards .pic { width: 100%; min-height: 100%; max-width: 330px; border: 0; border-radius: 12px 12px 0 0; padding: 16px; box-shadow: 0 10px 26px rgba(15, 23, 42, .1); }
+.tool-cards .names { display: none; }
+.tool-cards .pic-rows li { min-height: 34px; padding: 4px 0; font-size: 14px; }
+.tool-cards .ground .load { font-size: 15px; padding-block: 8px !important; }
+.tool-cards .ground li { min-height: 25px; font-size: 14px; }
+.tool-card-body { padding: 18px 4px 0; }
+.tool-cards .tool-card-body h2 { margin: 0; font-weight: 500; font-size: 1.45rem; line-height: 1.22; letter-spacing: -.015em; text-wrap: balance; }
+.tool-cards a:hover h2 { text-decoration: underline; text-decoration-color: #c6a75e; text-underline-offset: .2em; }
+.tool-cards .tool-card-body p { margin: .6rem 0 0; color: #51606f; line-height: 1.55; }
+.tool-cards .tool-card-body small { display: block; margin-top: .8rem; font-size: .95rem; line-height: 1.5; color: #7a5a12; }
+
+@media (min-width: 700px) {
+  .tool-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; }
+}
+@media (min-width: 1000px) {
+  .tool-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .tk .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .tk .two.t { align-items: start; }
+  .tk .stick { position: sticky; top: 5.5rem; }
+}
+@media (max-width: 560px) {
+  .tk .pic-rows li { grid-template-columns: 5.6em minmax(0, 1fr) 1.3em; gap: 8px; }
+  .tk .marks { gap: 3px; }
+  .tk .foot .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tk .o, .tk .btn { transition: background .15s, border-color .15s; }
+}
+
+.tools-list { width: 100%; }

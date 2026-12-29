@@ -30,6 +30,13 @@ export default function PrivacyPage() {
           kept by this website. If you email me your results, I use that email
           to reply to you. To remove your answers, press “Start a new book”.
         </p>
+        <h2 id="tools">The other tools</h2>
+        <p>
+          Your answers, and anything you type in the tools, stay in your own
+          browser. They are not sent to me or kept by this website. If you
+          email me a result, I use that email to reply to you. To remove your
+          answers, press “Clear and start again”.
+        </p>
         {process.env.ASSISTANT_ON === "yes" && (
           <>
             <h2 id="assistant">Zano, my AI assistant</h2>
