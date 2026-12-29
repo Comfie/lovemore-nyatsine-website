@@ -48,6 +48,11 @@ export default function PrivacyPage() {
               press “Start again”.
             </p>
             <p>
+              Google Analytics counts that a chat was started, and which of
+              the suggested questions was pressed. It is never sent what you
+              type or what Zano answers.
+            </p>
+            <p>
               Anthropic says that it generally deletes these chats within 30
               days, and that it does not use them to train its AI by default.
               It can keep a chat for longer if it breaks Anthropic’s rules or
