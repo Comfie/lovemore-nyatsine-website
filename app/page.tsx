@@ -11,23 +11,13 @@ import { StoryList } from "./stories/StoryList";
 
 const paths = [
   {
-    label: "Books and white papers",
-    title: "Learn something practical",
-    text: "Honest books on building influence, leading in a crisis, and finishing what you start.",
-    cta: "Read the books",
-    href: "#books",
-    more: { label: "See white papers", href: "/white-papers" },
-    image: "/photos/path-books.jpg",
-    alt: "Lovemore Nyatsine at a desk beside a painting of a buffalo",
-  },
-  {
-    label: "Speaking and keynotes",
-    title: "Inspire my team",
-    text: "Talks and workshops that leave people ready to act, on leadership, change, and AI.",
-    cta: "Book me to speak",
+    label: "Consulting",
+    title: "Solve a business problem",
+    text: "I turn strategy into a plan people can act on, lead change so it lasts, and grow leaders.",
+    cta: "Get in touch",
     href: "#contact",
-    image: "/photos/path-speaking.jpg",
-    alt: "Lovemore Nyatsine on stage, reading from a tablet",
+    image: "/photos/life-conference.jpg",
+    alt: "Lovemore Nyatsine in a blue jacket at a conference, arms folded",
   },
   {
     label: "Coaching",
@@ -39,13 +29,23 @@ const paths = [
     alt: "Lovemore Nyatsine smiling in an office, arms folded",
   },
   {
-    label: "Consulting",
-    title: "Solve a business problem",
-    text: "I turn strategy into a plan people can act on, lead change so it lasts, and grow leaders.",
-    cta: "Work with me",
+    label: "Speaking and keynotes",
+    title: "Inspire my team",
+    text: "Talks and workshops that leave people ready to act, on leadership, change, and AI.",
+    cta: "Book me to speak",
     href: "#contact",
-    image: "/photos/life-conference.jpg",
-    alt: "Lovemore Nyatsine in a blue jacket at a conference, arms folded",
+    image: "/photos/path-speaking.jpg",
+    alt: "Lovemore Nyatsine on stage, reading from a tablet",
+  },
+  {
+    label: "Books and white papers",
+    title: "Learn something practical",
+    text: "Honest books on building influence, leading in a crisis, and finishing what you start.",
+    cta: "Read the books",
+    href: "#books",
+    more: { label: "See white papers", href: "/white-papers" },
+    image: "/photos/path-books.jpg",
+    alt: "Lovemore Nyatsine at a desk beside a painting of a buffalo",
   },
 ];
 
@@ -125,12 +125,15 @@ export default function Home() {
               Turn strategy into results, without burning out the people who
               deliver them.
             </h1>
+            <p className="photo-hero-line">
+              Consulting, coaching and speaking for leaders and their teams.
+            </p>
             <div className="hero-actions">
-              <a href="#books" className="button button-gold">
-                Get the books
+              <a href="#work-with-me" className="button button-gold">
+                Work with me
               </a>
-              <a href="#contact" className="button button-outline">
-                Book me to speak
+              <a href="#books" className="button button-outline">
+                Get the books
               </a>
             </div>
           </div>
@@ -191,7 +194,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-books">
+      <section id="work-with-me" className="section section-books">
         <div className="container">
           <div className="section-heading paths-heading reveal">
             <h2>How can I help you?</h2>
