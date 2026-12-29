@@ -139,6 +139,15 @@ const html = `
 
 const STORE = "assistant-chat";
 
+// Counts that a chat started, and which opening question began it. Nothing a visitor types is ever sent.
+function count(opener?: string) {
+  try {
+    const { gtag } = window as { gtag?: (...words: string[]) => void };
+    gtag?.("event", "zano_chat_started");
+    if (opener) gtag?.("event", `zano_opener_${opener}`);
+  } catch {} // counting must never break the chat
+}
+
 // `page` is for Zano's own page: always open, with no button and nothing to close.
 export function mountAssistant(root: HTMLElement, { page = false, ask = askServer }: { page?: boolean; ask?: Ask } = {}) {
   root.innerHTML = html;
@@ -191,7 +200,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     add("answer", GREETING);
     busy(false);
   }
-  async function question(words: string) {
+  async function question(words: string, opener?: string) {
     const text = words.trim().slice(0, MAX_LETTERS);
     if (!text || now) return;
     if (chat.turns.length >= MAX_QUESTIONS * 2) {
@@ -224,6 +233,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
       draw(row, answer);
       chat = { turns: [...turns, { role: "assistant", content: answer }], seal };
       keep();
+      if (turns.length === 1) count(opener);
     } catch (error) {
       if (now !== mine) return;
       const code = (error as { code?: string })?.code ?? "busy";
@@ -247,11 +257,11 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     } else opener.focus();
   }
 
-  for (const words of STARTERS) {
+  for (const [name, words] of Object.entries(STARTERS)) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = words;
-    button.onclick = () => question(words);
+    button.onclick = () => question(words, name);
     starters.append(button);
   }
   opener.onclick = () => show(true);

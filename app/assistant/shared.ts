@@ -10,13 +10,14 @@ export const SITE = "https://lovemorenyatsine.com";
 export const LABEL = "Lovemore’s AI assistant";
 export const GREETING = `Hello. I'm ${NAME}, Lovemore's AI assistant, not Lovemore himself. I can help you find the right book or free tool, share an idea from his work, or point you to him for speaking, coaching or consulting. What brings you here?`;
 
-export const STARTERS = [
-  "How do I set goals I'll still keep in March?",
-  "How do I stay disciplined when motivation fades?",
-  "How do I bounce back after a setback?",
-  "I'm new to AI. Where do I start?",
-  "We bought AI tools and nothing has changed. What do I do?",
-];
+// The opening questions, each with the name it is counted under in Google Analytics.
+export const STARTERS: Record<string, string> = {
+  goals: "How do I set goals I'll still keep in March?",
+  discipline: "How do I stay disciplined when motivation fades?",
+  setback: "How do I bounce back after a setback?",
+  new_to_ai: "I'm new to AI. Where do I start?",
+  ai_tools: "We bought AI tools and nothing has changed. What do I do?",
+};
 
 // Limits. The server checks them too, so a changed page cannot get round them.
 export const MAX_LETTERS = 1000; // in one question
