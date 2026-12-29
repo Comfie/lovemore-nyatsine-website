@@ -39,7 +39,7 @@ const standards = [
   },
   {
     title: "Honest about limits",
-    text: "Each paper says what the evidence does not show, and which of its tools are still being tested.",
+    text: "Each paper says what the evidence does not show.",
   },
 ];
 
