@@ -60,7 +60,7 @@ export const papers: Paper[] = [
     summary: [
       "AI does save time. In many companies nobody has said what that time is for, so it slips into other tasks and never reaches the accounts.",
       "A saved hour can leak in five places on its way to the accounts. A clock finds the first two. Only somebody in charge can close the other three, by giving the hour a job, making room for it and agreeing how to count it.",
-      "The paper sets out the evidence and its limits, reads three published cases, and ends with a one-page Hour Plan and a 30-day plan. The Hour Plan is new and has not been tested.",
+      "The paper sets out the evidence and its limits, reads three published cases, and ends with a one-page Hour Plan and a 30-day plan.",
     ],
     findings: [
       "In one large survey, 42 percent of frontline staff who use AI regularly say they save a working day a week or more.",
@@ -80,7 +80,7 @@ export const papers: Paper[] = [
     offer:
       "Fill in the Hour Plan on page 7. If you get stuck, write to me. I would be glad to go through one use of AI with you and your finance director.",
     notes:
-      "This is a practitioner paper and has not been peer reviewed. The argument and the Hour Plan are my own and have not been tested across companies. The views are mine, and not those of any organisation I work with.",
+      "This is a practitioner paper and has not been peer reviewed. The argument and the Hour Plan are my own. The views are mine, and not those of any organisation I work with.",
   },
   {
     slug: "one-gap-is-enough",
