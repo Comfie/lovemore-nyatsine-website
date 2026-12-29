@@ -1013,6 +1013,17 @@ textarea {
   }
 }
 
+/* The section has its own space above the heading, so it needs less here. */
+#work-with-me {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  #work-with-me {
+    scroll-margin-top: 4rem;
+  }
+}
+
 .photo-hero {
   position: relative;
   background: #14110e;
@@ -1048,6 +1059,14 @@ textarea {
   font-size: clamp(2.2rem, 4.4vw, 3.9rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
+}
+
+.photo-hero-line {
+  margin: 1.2rem 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+  text-wrap: balance;
 }
 
 .photo-hero .eyebrow {
