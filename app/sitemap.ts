@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl },
     { url: `${siteUrl}/savings-book` },
+    ...(process.env.ASSISTANT_ON === "yes" ? [{ url: `${siteUrl}/zano` }] : []),
     {
       url: `${siteUrl}/mbegu-series`,
       images: seriesBooks.map((book) => `${siteUrl}${coverSrc(book)}`),
