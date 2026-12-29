@@ -100,7 +100,7 @@ export const papers: Paper[] = [
     summary: [
       "Most organisations now use AI, and most cannot find it in their accounts. This paper offers one reason that managers can act on.",
       "Six conditions decide whether AI pays: target, information, work, people, control and return. If one is missing, strength in the other five does not make up for it. So a company should not average its readiness. It should treat each condition as a gate.",
-      "The paper sets out the evidence and its limits, takes questions from three published cases, and ends with a one-hour Readiness Check and a 90-day plan. The check is new and untested.",
+      "The paper sets out the evidence and its limits, takes questions from three published cases, and ends with a one-hour Readiness Check and a 90-day plan.",
     ],
     findings: [
       "In one global survey, nearly nine in ten organisations use AI, and about 6 percent see a large effect on operating profit.",
@@ -119,7 +119,7 @@ export const papers: Paper[] = [
     offer:
       "Score one AI project with your management team, using the Readiness Check in the paper. Then write and tell me what you found.",
     notes:
-      "This is a practitioner paper and has not been peer reviewed. The rule and the Readiness Check are my own and have not been tested across companies. The views are mine, and not those of any organisation I work with.",
+      "This is a practitioner paper and has not been peer reviewed. The rule and the Readiness Check are my own. The views are mine, and not those of any organisation I work with.",
   },
 ];
 
