@@ -23,6 +23,8 @@ export type Paper = {
     width: number;
     height: number;
   };
+  // The heading above the offer. Left out, it is "Try the check on one project".
+  offerTitle?: string;
   offer: string;
   notes: string;
 };
@@ -40,6 +42,46 @@ export type Paper = {
 //   60 characters and the description under about 155.
 // date: the day the paper goes live, as YYYY-MM-DD.
 export const papers: Paper[] = [
+  {
+    slug: "give-the-hour-a-job",
+    number: 2,
+    title: "Give the Hour a Job",
+    subtitle: "How time saved with AI becomes money a company can count",
+    citeTitle:
+      "Give the hour a job: how time saved with AI becomes money a company can count",
+    searchTitle: "How time saved with AI becomes money",
+    description:
+      "A practitioner paper on where the time saved with AI goes, the three decisions that turn it into money, and a one-page plan to fill in.",
+    date: "2026-12-29",
+    pages: 10,
+    minutes: 15,
+    pdf: "give-the-hour-a-job-nyatsine-2026.pdf",
+    topics: ["AI and value", "Productivity", "Strategy execution", "Africa"],
+    summary: [
+      "AI does save time. In many companies nobody has said what that time is for, so it slips into other tasks and never reaches the accounts.",
+      "A saved hour can leak in five places on its way to the accounts. A clock finds the first two. Only somebody in charge can close the other three, by giving the hour a job, making room for it and agreeing how to count it.",
+      "The paper sets out the evidence and its limits, reads three published cases, and ends with a one-page Hour Plan and a 30-day plan. The Hour Plan is new and has not been tested.",
+    ],
+    findings: [
+      "In one large survey, 42 percent of frontline staff who use AI regularly say they save a working day a week or more.",
+      "In the same survey, 66 percent get limited or no guidance on what to do with the time.",
+      "A study of office staff in 66 firms measured about two hours a week saved on email, and no detectable change in how much work they did, or which work.",
+      "In an experiment with 515 start-ups that all got AI tools, those that also studied how other firms had reorganised their work were 11 percentage points more likely to have paying customers by week ten.",
+    ],
+    exhibit: {
+      title: "Both save 90 hours a month, and only one can find them in the accounts",
+      alt: "Two invented companies. In both, the supplier claims 160 hours a month, the clock shows 120, and 90 are left after correcting. Company A decided nothing and loses 340 dollars a month. Company B decided before it bought, used 64 hours to call customers, and gains 980 dollars a month.",
+      source:
+        "Both companies are invented. Hours are for a month. The sums are worked out on page 5 of the paper.",
+      width: 1848,
+      height: 632,
+    },
+    offerTitle: "Try the plan on one use of AI",
+    offer:
+      "Fill in the Hour Plan on page 7. If you get stuck, write to me. I would be glad to go through one use of AI with you and your finance director.",
+    notes:
+      "This is a practitioner paper and has not been peer reviewed. The argument and the Hour Plan are my own and have not been tested across companies. The views are mine, and not those of any organisation I work with.",
+  },
   {
     slug: "one-gap-is-enough",
     number: 1,
