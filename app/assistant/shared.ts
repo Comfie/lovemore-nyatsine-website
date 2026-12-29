@@ -11,9 +11,11 @@ export const LABEL = "Lovemore’s AI assistant";
 export const GREETING = `Hello. I'm ${NAME}, Lovemore's AI assistant, not Lovemore himself. I can help you find the right book or free tool, share an idea from his work, or point you to him for speaking, coaching or consulting. What brings you here?`;
 
 export const STARTERS = [
-  "Which book should I start with?",
+  "How do I set goals I'll still keep in March?",
+  "How do I stay disciplined when motivation fades?",
+  "How do I bounce back after a setback?",
+  "I'm new to AI. Where do I start?",
   "We bought AI tools and nothing has changed. What do I do?",
-  "Can Lovemore speak at our conference?",
 ];
 
 // Limits. The server checks them too, so a changed page cannot get round them.

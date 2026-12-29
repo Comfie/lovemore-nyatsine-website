@@ -123,8 +123,10 @@ const html = `
     <div><h2 id="ask-title">${NAME}</h2><p class="ask-label" id="ask-label">${LABEL}</p></div>
     <button type="button" class="ask-close" aria-label="Close the chat">Close</button>
   </header>
-  <div class="ask-log" role="log" aria-live="polite" tabindex="0" aria-label="Chat"></div>
-  <div class="ask-starters"></div>
+  <div class="ask-body" role="group" tabindex="0" aria-label="Chat and suggested questions">
+    <div class="ask-log" role="log" aria-live="polite" aria-label="Chat"></div>
+    <div class="ask-starters"></div>
+  </div>
   <form>
     <div class="ask-row">
       <label class="sr-only" for="ask-box">Your question</label>
@@ -144,6 +146,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(name)!;
   const opener = find<HTMLButtonElement>(".ask-open");
   const panel = find(".ask-window");
+  const body = find(".ask-body"); // the part that scrolls
   const log = find(".ask-log");
   const starters = find(".ask-starters");
   const box = find<HTMLTextAreaElement>("textarea");
@@ -151,8 +154,9 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   let chat: { turns: Turn[]; seal: string } = { turns: [], seal: "" };
   let now: AbortController | null = null;
 
-  const down = () => (log.scrollTop = log.scrollHeight);
-  const near = () => log.scrollHeight - log.scrollTop - log.clientHeight < 90;
+  // A new chat starts at the top, so the greeting is never cut off on a phone.
+  const down = () => (body.scrollTop = chat.turns.length || now ? body.scrollHeight : 0);
+  const near = () => body.scrollHeight - body.scrollTop - body.clientHeight < 90;
   function add(kind: "visitor" | "answer" | "note", text: string) {
     const row = document.createElement("div");
     row.className = `ask-${kind}`;
