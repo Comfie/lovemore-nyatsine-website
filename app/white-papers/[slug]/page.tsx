@@ -185,7 +185,7 @@ export default async function PaperPage({ params }: Props) {
 
         <section className="paper-talk">
           <div>
-            <h2>Try the check on one project</h2>
+            <h2>{paper.offerTitle ?? "Try the check on one project"}</h2>
             <p>{paper.offer}</p>
           </div>
           <ContactEmail />
