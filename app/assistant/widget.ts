@@ -123,8 +123,10 @@ const html = `
     <div><h2 id="ask-title">${NAME}</h2><p class="ask-label" id="ask-label">${LABEL}</p></div>
     <button type="button" class="ask-close" aria-label="Close the chat">Close</button>
   </header>
-  <div class="ask-log" role="log" aria-live="polite" tabindex="0" aria-label="Chat"></div>
-  <div class="ask-starters"></div>
+  <div class="ask-body" role="group" tabindex="0" aria-label="Chat and suggested questions">
+    <div class="ask-log" role="log" aria-live="polite" aria-label="Chat"></div>
+    <div class="ask-starters"></div>
+  </div>
   <form>
     <div class="ask-row">
       <label class="sr-only" for="ask-box">Your question</label>
@@ -137,6 +139,15 @@ const html = `
 
 const STORE = "assistant-chat";
 
+// Counts that a chat started, and which opening question began it. Nothing a visitor types is ever sent.
+function count(opener?: string) {
+  try {
+    const { gtag } = window as { gtag?: (...words: string[]) => void };
+    gtag?.("event", "zano_chat_started");
+    if (opener) gtag?.("event", `zano_opener_${opener}`);
+  } catch {} // counting must never break the chat
+}
+
 // `page` is for Zano's own page: always open, with no button and nothing to close.
 export function mountAssistant(root: HTMLElement, { page = false, ask = askServer }: { page?: boolean; ask?: Ask } = {}) {
   root.innerHTML = html;
@@ -144,6 +155,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(name)!;
   const opener = find<HTMLButtonElement>(".ask-open");
   const panel = find(".ask-window");
+  const body = find(".ask-body"); // the part that scrolls
   const log = find(".ask-log");
   const starters = find(".ask-starters");
   const box = find<HTMLTextAreaElement>("textarea");
@@ -151,8 +163,9 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   let chat: { turns: Turn[]; seal: string } = { turns: [], seal: "" };
   let now: AbortController | null = null;
 
-  const down = () => (log.scrollTop = log.scrollHeight);
-  const near = () => log.scrollHeight - log.scrollTop - log.clientHeight < 90;
+  // A new chat starts at the top, so the greeting is never cut off on a phone.
+  const down = () => (body.scrollTop = chat.turns.length || now ? body.scrollHeight : 0);
+  const near = () => body.scrollHeight - body.scrollTop - body.clientHeight < 90;
   function add(kind: "visitor" | "answer" | "note", text: string) {
     const row = document.createElement("div");
     row.className = `ask-${kind}`;
@@ -187,7 +200,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     add("answer", GREETING);
     busy(false);
   }
-  async function question(words: string) {
+  async function question(words: string, opener?: string) {
     const text = words.trim().slice(0, MAX_LETTERS);
     if (!text || now) return;
     if (chat.turns.length >= MAX_QUESTIONS * 2) {
@@ -220,6 +233,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
       draw(row, answer);
       chat = { turns: [...turns, { role: "assistant", content: answer }], seal };
       keep();
+      if (turns.length === 1) count(opener);
     } catch (error) {
       if (now !== mine) return;
       const code = (error as { code?: string })?.code ?? "busy";
@@ -243,11 +257,11 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     } else opener.focus();
   }
 
-  for (const words of STARTERS) {
+  for (const [name, words] of Object.entries(STARTERS)) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = words;
-    button.onclick = () => question(words);
+    button.onclick = () => question(words, name);
     starters.append(button);
   }
   opener.onclick = () => show(true);
