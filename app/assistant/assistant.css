@@ -79,10 +79,10 @@
 }
 .ask-log {
   display: flex;
-  flex: 1 0 auto;
+  flex: none;
   flex-direction: column;
   gap: 14px;
-  padding: 18px;
+  padding: 18px 18px 14px;
 }
 .ask-log > div { flex: none; overflow-wrap: anywhere; }
 .ask-visitor {
@@ -101,15 +101,30 @@
 .ask-log a, .ask-small a, .ask-again { color: #0b4a8f; text-decoration: underline; text-underline-offset: 3px; }
 .ask-starters { display: grid; flex: none; gap: 8px; padding: 0 18px 14px; }
 .ask-starters button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid #b9c1cc;
   border-radius: 10px;
   background: #fff;
   color: var(--ask-navy);
+  font-weight: 500;
   text-align: left;
 }
+.ask-starters button::after {
+  content: "\2192";
+  content: "\2192" / "";
+  flex: none;
+  color: #8a5f10;
+  font-size: 1.15rem;
+  line-height: 1;
+}
 .ask-starters button:hover { border-color: var(--ask-gold); }
+.ask-starters button:first-child { border-color: var(--ask-navy); background: var(--ask-navy); color: #fff; }
+.ask-starters button:first-child::after { color: var(--ask-gold); }
 .ask-window form { padding: 12px 18px 10px; border-top: 1px solid #dddfe0; background: #fff; }
 .ask-row { display: flex; align-items: flex-end; gap: 8px; }
 .ask-row textarea {
@@ -152,6 +167,11 @@
   border: 0;
   border-radius: 0;
   box-shadow: none;
+}
+@media (max-width: 799px) {
+  /* Every question fits on a phone without scrolling. */
+  .ask-place .brand-mark { padding-block: 8px; }
+  .ask-page header { padding-block: 9px; }
 }
 .ask-page form { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
 @media (min-width: 800px) {

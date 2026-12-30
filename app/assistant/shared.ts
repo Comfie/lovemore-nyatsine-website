@@ -8,16 +8,35 @@ export const SITE = "https://lovemorenyatsine.com";
 
 // Wherever the name is introduced, it is as "Zano, Lovemore's AI assistant".
 export const LABEL = "Lovemore’s AI assistant";
-export const GREETING = `Hello. I'm ${NAME}, Lovemore's AI assistant, not Lovemore himself. I can help you find the right book or free tool, share an idea from his work, or point you to him for speaking, coaching or consulting. What brings you here?`;
+export const GREETING = `Hello, I'm ${NAME}, Lovemore's AI assistant. Tap a question below, or ask me about his books, coaching, consulting or speaking.`;
 
 // The opening questions, each with the name it is counted under in Google Analytics.
+// A link such as /zano?ask=setback puts that question first, to match the post it is in.
 export const STARTERS: Record<string, string> = {
+  promotion: "How do I position myself for a promotion this year?",
+  rebrand: "How do I rebrand myself this year?",
   goals: "How do I set goals I'll still keep in March?",
-  discipline: "How do I stay disciplined when motivation fades?",
-  setback: "How do I bounce back after a setback?",
   new_to_ai: "I'm new to AI. Where do I start?",
   ai_tools: "We bought AI tools and nothing has changed. What do I do?",
 };
+
+// Not on the page, but a link can still open with them: /zano?ask=setback. Each takes the place of
+// one question above, so there are always five. To bring one back for good, move it up.
+export const BY_LINK: Record<string, { words: string; instead: string }> = {
+  discipline: { words: "How do I stay disciplined when motivation fades?", instead: "promotion" },
+  setback: { words: "How do I bounce back after a setback?", instead: "rebrand" },
+};
+
+// Offered after an answer to a tapped question, beside the next opening question.
+// Its answer is written here and not by the AI, so the email address is always right.
+export const WORK = "How can I work with Lovemore?";
+export const WORK_ANSWER = `Lovemore works with people in three ways:
+
+- **Consulting:** turning strategy into a plan people can act on, and leading change that lasts.
+- **Coaching:** one to one, to find your direction and move forward.
+- **Speaking:** talks and workshops on leadership, change and AI.
+
+Write to him at ${EMAIL}. Say who you are, what you need, and when. He settles fees and dates himself.`;
 
 // Limits. The server checks them too, so a changed page cannot get round them.
 export const MAX_LETTERS = 1000; // in one question

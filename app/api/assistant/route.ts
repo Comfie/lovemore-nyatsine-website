@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
-import { GREETING, MAX_LETTERS, MAX_QUESTIONS, type Turn } from "../../assistant/shared";
+import { EMAIL, GREETING, MAX_LETTERS, MAX_QUESTIONS, type Turn } from "../../assistant/shared";
 
 // Answers the chat on the website. Three settings in Vercel switch it on:
 //   ASSISTANT_ON       yes, or anything else for off
@@ -96,7 +96,10 @@ export async function POST(request: Request) {
             output_config: { effort: "low" },
             betas: ["server-side-fallback-2026-07-01"],
             fallbacks: "default",
-            system: [{ type: "text", text: instructions, cache_control: { type: "ephemeral" } }],
+            system: [
+              { type: "text", text: instructions, cache_control: { type: "ephemeral" } },
+              { type: "text", text: `Lovemore's only email address is ${EMAIL}. Write it exactly like that, and never write any other.` },
+            ],
             messages: [{ role: "user", content: "(A visitor opens the chat.)" }, { role: "assistant", content: GREETING }, ...turns],
           },
           { signal: abort.signal },
