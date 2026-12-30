@@ -13,9 +13,9 @@ export const GREETING = `Hello, I'm ${NAME}, Lovemore's AI assistant. Tap a ques
 // The opening questions, each with the name it is counted under in Google Analytics.
 // A link such as /zano?ask=setback puts that question first, to match the post it is in.
 export const STARTERS: Record<string, string> = {
+  goals: "How do I set goals that will change my life this year?",
   promotion: "How do I position myself for a promotion this year?",
   rebrand: "How do I rebrand myself this year?",
-  goals: "How do I set goals I'll still keep in March?",
   new_to_ai: "I'm new to AI. Where do I start?",
   ai_tools: "We bought AI tools and nothing has changed. What do I do?",
 };

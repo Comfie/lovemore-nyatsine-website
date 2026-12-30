@@ -172,6 +172,9 @@
   /* Every question fits on a phone without scrolling. */
   .ask-place .brand-mark { padding-block: 8px; }
   .ask-page header { padding-block: 9px; }
+  .ask-page .ask-log { padding-block: 12px 10px; }
+  .ask-page .ask-starters { gap: 7px; }
+  .ask-page .ask-starters button { padding-block: 5px; }
 }
 .ask-page form { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
 @media (min-width: 800px) {
