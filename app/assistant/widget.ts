@@ -1,5 +1,5 @@
 // The chat button and window. Plain page code, started by Assistant.tsx.
-import { EMAIL, GREETING, LABEL, LINKS, MAX_LETTERS, MAX_QUESTIONS, NAME, STARTERS, WORK, type Turn } from "./shared";
+import { BY_LINK, EMAIL, GREETING, LABEL, LINKS, MAX_LETTERS, MAX_QUESTIONS, NAME, STARTERS, WORK, WORK_ANSWER, type Turn } from "./shared";
 
 // Asks the server and hands over the answer as it is written.
 // Resolves with the seal for the next question, or throws { code }.
@@ -83,10 +83,13 @@ function drawLine(parent: HTMLElement, text: string) {
   parent.append(text.slice(last));
 }
 
+// The AI sometimes misspells the address, so whatever it writes at this domain is shown as the real one.
+const rightMail = (text: string) => text.replace(/[\w.+-]+@katalytic(?:[\w.-]*\w)?/gi, EMAIL);
+
 function draw(place: HTMLElement, text: string) {
   place.replaceChildren();
   let list = null as HTMLElement | null;
-  for (const raw of text.split("\n")) {
+  for (const raw of rightMail(text).split("\n")) {
     const line = raw.trim();
     if (!line) {
       list = null;
@@ -139,12 +142,12 @@ const html = `
 
 const STORE = "assistant-chat";
 
-// Counts that a chat started, and which opening question began it. Nothing a visitor types is ever sent.
-function count(opener?: string) {
+// Counts that a chat started, which opening question began it, and taps on "How can I work with Lovemore?".
+// Nothing a visitor types is ever sent.
+function count(...names: string[]) {
   try {
     const { gtag } = window as { gtag?: (...words: string[]) => void };
-    gtag?.("event", "zano_chat_started");
-    if (opener) gtag?.("event", `zano_opener_${opener}`);
+    for (const name of names) gtag?.("event", name);
   } catch {} // counting must never break the chat
 }
 
@@ -162,9 +165,13 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   const send = find<HTMLButtonElement>(".ask-send");
   let chat: { turns: Turn[]; seal: string } = { turns: [], seal: "" };
   let now: AbortController | null = null;
+  let told = false; // the answer to WORK was shown
 
   const wanted = page ? new URLSearchParams(location.search).get("ask") : null;
-  const first = Object.keys(STARTERS).sort((a, b) => Number(b === wanted) - Number(a === wanted));
+  const extra = wanted && Object.keys(BY_LINK).includes(wanted) ? BY_LINK[wanted] : null;
+  const first = Object.keys(STARTERS)
+    .map((name) => (extra?.instead === name ? wanted! : name))
+    .sort((a, b) => Number(b === wanted) - Number(a === wanted));
 
   // A new chat starts at the top, so the greeting is never cut off on a phone.
   const down = () => (body.scrollTop = chat.turns.length || now ? body.scrollHeight : 0);
@@ -199,7 +206,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     starters.replaceChildren();
     for (const name of names) {
       const button = document.createElement("button");
-      const words = STARTERS[name] ?? WORK;
+      const words = STARTERS[name] ?? BY_LINK[name]?.words ?? WORK;
       button.type = "button";
       button.textContent = words;
       button.onclick = () => question(words, name);
@@ -212,12 +219,13 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     const at = names.indexOf(name) + 1;
     const asked = (words: string) => chat.turns.some((turn) => turn.content === words);
     const more = [...names.slice(at), ...names.slice(0, at)].find((one) => !asked(STARTERS[one]));
-    offer([...(more ? [more] : []), ...(asked(WORK) ? [] : ["work"])]);
+    offer([...(more ? [more] : []), ...(told ? [] : ["work"])]);
   }
   function restart() {
     now?.abort();
     now = null;
     chat = { turns: [], seal: "" };
+    told = false;
     keep();
     log.replaceChildren();
     add("answer", GREETING);
@@ -227,6 +235,14 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   async function question(words: string, opener?: string) {
     const text = words.trim().slice(0, MAX_LETTERS);
     if (!text || now) return;
+    if (opener === "work") {
+      add("visitor", WORK);
+      told = true;
+      next("work");
+      add("answer", WORK_ANSWER);
+      count("zano_work_with_me");
+      return down();
+    }
     if (chat.turns.length >= MAX_QUESTIONS * 2) {
       add("note", PROBLEMS.full);
       return;
@@ -257,7 +273,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
       draw(row, answer);
       chat = { turns: [...turns, { role: "assistant", content: answer }], seal };
       keep();
-      if (turns.length === 1) count(opener);
+      if (turns.length === 1) count("zano_chat_started", ...(opener ? [`zano_opener_${opener}`] : []));
     } catch (error) {
       if (now !== mine) return;
       const code = (error as { code?: string })?.code ?? "busy";
