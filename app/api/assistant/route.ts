@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
-import { EMAIL, GREETING, MAX_LETTERS, MAX_QUESTIONS, type Turn } from "../../assistant/shared";
+import { EMAIL, GREETING, MAX_LETTERS, MAX_QUESTIONS, type Turn, PROMOTION_BOOKS } from "../../assistant/shared";
 
 // Answers the chat on the website. Three settings in Vercel switch it on:
 //   ASSISTANT_ON       yes, or anything else for off
@@ -99,6 +99,7 @@ export async function POST(request: Request) {
             system: [
               { type: "text", text: instructions, cache_control: { type: "ephemeral" } },
               { type: "text", text: `Lovemore's only email address is ${EMAIL}. Write it exactly like that, and never write any other.` },
+              { type: "text", text: `When a visitor asks how to be promoted, or which book helps with a promotion, give one or two practical steps first. Then end with this paragraph, word for word, once in a chat, and name no other book:\n\n${PROMOTION_BOOKS}` },
             ],
             messages: [{ role: "user", content: "(A visitor opens the chat.)" }, { role: "assistant", content: GREETING }, ...turns],
           },
