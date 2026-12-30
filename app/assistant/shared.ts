@@ -8,9 +8,10 @@ export const SITE = "https://lovemorenyatsine.com";
 
 // Wherever the name is introduced, it is as "Zano, Lovemore's AI assistant".
 export const LABEL = "Lovemore’s AI assistant";
-export const GREETING = `Hello. I'm ${NAME}, Lovemore's AI assistant, not Lovemore himself. I can help you find the right book or free tool, share an idea from his work, or point you to him for speaking, coaching or consulting. What brings you here?`;
+export const GREETING = `Hello, I'm ${NAME}, Lovemore's AI assistant. Tap a question below, or ask me about his books, coaching, consulting or speaking.`;
 
 // The opening questions, each with the name it is counted under in Google Analytics.
+// A link such as /zano?ask=setback puts that question first, to match the post it is in.
 export const STARTERS: Record<string, string> = {
   goals: "How do I set goals I'll still keep in March?",
   discipline: "How do I stay disciplined when motivation fades?",
@@ -18,6 +19,9 @@ export const STARTERS: Record<string, string> = {
   new_to_ai: "I'm new to AI. Where do I start?",
   ai_tools: "We bought AI tools and nothing has changed. What do I do?",
 };
+
+// Offered after an answer to a tapped question, beside the next opening question.
+export const WORK = "How can I work with Lovemore?";
 
 // Limits. The server checks them too, so a changed page cannot get round them.
 export const MAX_LETTERS = 1000; // in one question

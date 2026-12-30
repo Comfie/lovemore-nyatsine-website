@@ -1,5 +1,5 @@
 // The chat button and window. Plain page code, started by Assistant.tsx.
-import { EMAIL, GREETING, LABEL, LINKS, MAX_LETTERS, MAX_QUESTIONS, NAME, STARTERS, type Turn } from "./shared";
+import { EMAIL, GREETING, LABEL, LINKS, MAX_LETTERS, MAX_QUESTIONS, NAME, STARTERS, WORK, type Turn } from "./shared";
 
 // Asks the server and hands over the answer as it is written.
 // Resolves with the seal for the next question, or throws { code }.
@@ -163,6 +163,9 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   let chat: { turns: Turn[]; seal: string } = { turns: [], seal: "" };
   let now: AbortController | null = null;
 
+  const wanted = page ? new URLSearchParams(location.search).get("ask") : null;
+  const first = Object.keys(STARTERS).sort((a, b) => Number(b === wanted) - Number(a === wanted));
+
   // A new chat starts at the top, so the greeting is never cut off on a phone.
   const down = () => (body.scrollTop = chat.turns.length || now ? body.scrollHeight : 0);
   const near = () => body.scrollHeight - body.scrollTop - body.clientHeight < 90;
@@ -189,7 +192,27 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
   function busy(on: boolean) {
     send.textContent = on ? "Stop" : "Send";
     send.disabled = !on && !box.value.trim();
-    starters.hidden = on || chat.turns.length > 0;
+    starters.hidden = on || !starters.childElementCount;
+  }
+  // The questions to tap: all five at the start, then two after an answer to a tapped one.
+  function offer(names: string[]) {
+    starters.replaceChildren();
+    for (const name of names) {
+      const button = document.createElement("button");
+      const words = STARTERS[name] ?? WORK;
+      button.type = "button";
+      button.textContent = words;
+      button.onclick = () => question(words, name);
+      starters.append(button);
+    }
+  }
+  function next(name?: string) {
+    if (!name) return offer([]); // after a typed question, nothing is suggested
+    const names = Object.keys(STARTERS);
+    const at = names.indexOf(name) + 1;
+    const asked = (words: string) => chat.turns.some((turn) => turn.content === words);
+    const more = [...names.slice(at), ...names.slice(0, at)].find((one) => !asked(STARTERS[one]));
+    offer([...(more ? [more] : []), ...(asked(WORK) ? [] : ["work"])]);
   }
   function restart() {
     now?.abort();
@@ -198,6 +221,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     keep();
     log.replaceChildren();
     add("answer", GREETING);
+    offer(first);
     busy(false);
   }
   async function question(words: string, opener?: string) {
@@ -243,9 +267,12 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
       if (code === "slow" || code === "busy") box.value ||= text;
     }
     row.classList.remove("ask-wait");
+    const follow = near();
     now = null;
     grow();
+    if (chat.turns.length === turns.length + 1) next(opener);
     busy(false);
+    if (follow) down();
   }
   function show(open: boolean) {
     panel.hidden = !open;
@@ -257,13 +284,6 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
     } else opener.focus();
   }
 
-  for (const [name, words] of Object.entries(STARTERS)) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = words;
-    button.onclick = () => question(words, name);
-    starters.append(button);
-  }
   opener.onclick = () => show(true);
   find<HTMLButtonElement>(".ask-close").onclick = () => show(false);
   find<HTMLButtonElement>(".ask-again").onclick = () => {
@@ -293,6 +313,7 @@ export function mountAssistant(root: HTMLElement, { page = false, ask = askServe
       for (const turn of chat.turns) add(turn.role === "user" ? "visitor" : "answer", turn.content);
     }
   } catch {}
+  if (!chat.turns.length) offer(first);
   busy(false);
   if (page) {
     opener.hidden = true;
