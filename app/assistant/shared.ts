@@ -38,6 +38,9 @@ export const WORK_ANSWER = `Lovemore works with people in three ways:
 
 Write to him at ${EMAIL}. Say who you are, what you need, and when. He settles fees and dates himself.`;
 
+// How every answer on promotion ends, word for word. The quote is from chapter 1 of Mantles & Titles.
+export const PROMOTION_BOOKS = `Two of Lovemore's books fit this. [The Room Before the Room](https://www.amazon.com/dp/B0HMX3YXLW) helps you build influence before the decision is made. [Mantles & Titles](https://books2read.com/u/dK5aX5) helps you grow into the role before you have the title. In his words: "Do not wait for a promotion to start producing. Produce first."`;
+
 // Limits. The server checks them too, so a changed page cannot get round them.
 export const MAX_LETTERS = 1000; // in one question
 export const MAX_QUESTIONS = 20; // in one chat
